@@ -1,8 +1,6 @@
 package com.cloudnote.controller;
 
 import com.cloudnote.common.Result;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
@@ -12,9 +10,8 @@ import java.util.*;
 
 /**
  * AI 助手控制器
- * 作为代理转发 AI API 请求，解决前端 CORS 问题
+ * 作为代理转发 AI API 请求,解决前端 CORS 问题
  */
-@Api(tags = "AI 助手管理")
 @RestController
 @RequestMapping("/ai")
 @Slf4j
@@ -25,7 +22,6 @@ public class AIController {
     /**
      * AI 聊天接口（统一代理）
      */
-    @ApiOperation("AI 聊天")
     @PostMapping("/chat")
     public Result<Map<String, Object>> chat(@RequestBody Map<String, Object> request) {
         try {
