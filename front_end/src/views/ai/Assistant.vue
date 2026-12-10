@@ -188,7 +188,8 @@
               <ul>
                 <li>✅ 完全免费，无需信用卡</li>
                 <li>✅ 速度超快（1-3秒响应）</li>
-                <li>✅ 每天 14,400 次请求</li>
+                <li>✅ 支持最新 GPT-OSS 120B、Llama 4 Scout 等模型</li>
+                <li>✅ 每天 14,400 次请求（部分模型）</li>
                 <li>✅ 支持中文，质量优秀</li>
                 <li>⚠️ 需要翻墙访问</li>
               </ul>
@@ -206,7 +207,7 @@
               </ol>
 
               <el-alert type="success" :closable="false" style="margin-top: 16px;">
-                <strong>完全免费！</strong>每天 14,400 次请求，速度超快！
+                <strong>完全免费！</strong>2026年最新模型，速度超快！
               </el-alert>
             </div>
           </el-tab-pane>
@@ -217,9 +218,9 @@
               <ul>
                 <li>✅ 国内访问，无需翻墙</li>
                 <li>✅ 新用户有免费额度</li>
-                <li>✅ GLM-4-Flash 模型免费</li>
-                <li>✅ 中文理解能力强</li>
-                <li>✅ 响应速度快</li>
+                <li>✅ GLM-5.3-Flash 最新模型免费（2026年8月发布）</li>
+                <li>✅ 中文理解能力极强</li>
+                <li>✅ 响应速度快，质量高</li>
               </ul>
 
               <h3>获取步骤：</h3>
@@ -236,7 +237,7 @@
               </ol>
 
               <el-alert type="success" :closable="false" style="margin-top: 16px;">
-                <strong>国内首选！</strong>无需翻墙，GLM-4-Flash 模型免费使用！
+                <strong>国内首选！</strong>无需翻墙，GLM-5.3-Flash 最新模型免费使用！
               </el-alert>
             </div>
           </el-tab-pane>
@@ -248,7 +249,7 @@
                 <li>✅ 完全免费，无需信用卡</li>
                 <li>✅ 国内访问，无需翻墙</li>
                 <li>✅ 速度快，响应迅速</li>
-                <li>✅ 支持多种开源模型（Qwen、GLM、DeepSeek等）</li>
+                <li>✅ 支持最新模型（DeepSeek V4.1、MiniMax M3、Qwen3等）</li>
                 <li>✅ 每天免费额度充足</li>
               </ul>
 
@@ -258,6 +259,18 @@
                 <li>点击右上角"登录/注册"</li>
                 <li>使用手机号或邮箱注册账号</li>
                 <li>登录后，点击右上角头像 → "API密钥"</li>
+                <li>点击"创建新密钥"按钮</li>
+                <li>输入密钥名称（如 "CloudNote"）</li>
+                <li>点击"创建"</li>
+                <li>复制生成的 API Key（只显示一次，请妥善保存）</li>
+                <li>粘贴到上面的设置中</li>
+              </ol>
+
+              <el-alert type="success" :closable="false" style="margin-top: 16px;">
+                <strong>完全免费！</strong>国内访问无需翻墙，支持2026年最新模型！
+              </el-alert>
+            </div>
+          </el-tab-pane>
                 <li>点击"创建新密钥"按钮</li>
                 <li>输入密钥名称（如 "CloudNote"）</li>
                 <li>点击"创建"</li>
@@ -330,21 +343,21 @@ const messageContainer = ref(null)
 const showSettings = ref(false)
 const showApiHelp = ref(false)
 
-// 设置
+// 设置（默认使用2026年最新模型）
 const settings = reactive({
   provider: localStorage.getItem('ai_provider') || 'groq',
   apiKey: localStorage.getItem('ai_api_key') || '',
-  model: localStorage.getItem('ai_model') || 'llama-3.3-70b-versatile'
+  model: localStorage.getItem('ai_model') || 'openai/gpt-oss-120b'  // 2026最新Groq免费模型
 })
 
-// 监听提供商变化，自动切换默认模型
+// 监听提供商变化，自动切换默认模型（2026年12月最新）
 const updateDefaultModel = () => {
   if (settings.provider === 'zhipu') {
-    settings.model = 'glm-4-flash'
+    settings.model = 'glm-5.3-flash'  // 2026年8月最新，免费
   } else if (settings.provider === 'siliconflow') {
-    settings.model = 'Qwen/Qwen2.5-7B-Instruct'
+    settings.model = 'deepseek-ai/DeepSeek-V4.1-Flash'  // 2026最新，免费
   } else if (settings.provider === 'groq') {
-    settings.model = 'llama-3.3-70b-versatile'
+    settings.model = 'openai/gpt-oss-120b'  // 2026年最新免费模型
   } else if (settings.provider === 'cohere') {
     settings.model = 'command'
   } else if (settings.provider === 'huggingface') {
@@ -362,26 +375,31 @@ const quickQuestions = [
   { icon: '🔧', question: 'Git 常用命令有哪些？' }
 ]
 
-// 可用模型
+// 可用模型（2026年12月最新免费模型）
 const availableModels = computed(() => {
   if (settings.provider === 'zhipu') {
     return [
-      { value: 'glm-4-flash', label: 'GLM-4-Flash (推荐，免费)' },
-      { value: 'glm-4', label: 'GLM-4' },
-      { value: 'glm-4-air', label: 'GLM-4-Air' }
+      { value: 'glm-5.3-flash', label: 'GLM-5.3-Flash (最新，免费) ⭐' },
+      { value: 'glm-5.2', label: 'GLM-5.2 (开源首选)' },
+      { value: 'glm-5.1', label: 'GLM-5.1' },
+      { value: 'glm-4-flash', label: 'GLM-4-Flash (经典)' }
     ]
   } else if (settings.provider === 'siliconflow') {
     return [
-      { value: 'Qwen/Qwen2.5-7B-Instruct', label: 'Qwen 2.5 7B (推荐)' },
-      { value: 'THUDM/glm-4-9b-chat', label: 'GLM-4 9B' },
-      { value: 'deepseek-ai/DeepSeek-V2.5', label: 'DeepSeek V2.5' },
-      { value: 'meta-llama/Meta-Llama-3.1-8B-Instruct', label: 'Llama 3.1 8B' }
+      { value: 'deepseek-ai/DeepSeek-V4.1-Flash', label: 'DeepSeek V4.1 Flash (最新) ⭐' },
+      { value: 'MiniMax-M3.1-Flash', label: 'MiniMax M3.1 Flash (多模态)' },
+      { value: 'Qwen/Qwen3.8-27b', label: 'Qwen 3.8 27B (推荐)' },
+      { value: 'Qwen/Qwen2.5-7B-Instruct', label: 'Qwen 2.5 7B' },
+      { value: 'google/gemma-4-12b-it', label: 'Gemma 4 12B (谷歌)' }
     ]
   } else if (settings.provider === 'groq') {
     return [
-      { value: 'llama-3.3-70b-versatile', label: 'Llama 3.3 70B (推荐)' },
-      { value: 'llama-3.1-8b-instant', label: 'Llama 3.1 8B (快速)' },
-      { value: 'mixtral-8x7b-32768', label: 'Mixtral 8x7B' }
+      { value: 'openai/gpt-oss-120b', label: 'GPT-OSS 120B (最新，免费) ⭐' },
+      { value: 'openai/gpt-oss-20b', label: 'GPT-OSS 20B (免费)' },
+      { value: 'qwen/qwen3.8-27b', label: 'Qwen 3.8 27B (免费)' },
+      { value: 'meta-llama/llama-4-scout', label: 'Llama 4 Scout (新)' },
+      { value: 'llama-3.3-70b-versatile', label: 'Llama 3.3 70B (经典)' },
+      { value: 'llama-3.1-8b-instant', label: 'Llama 3.1 8B (快速)' }
     ]
   } else if (settings.provider === 'cohere') {
     return [
@@ -461,14 +479,11 @@ const clearMessages = () => {
   }).catch(() => {})
 }
 
-// 调用 AI API
+// 调用 AI API（通过后端代理，解决 CORS 问题）
 const callAI = async (message) => {
-  if (settings.provider === 'zhipu') {
-    return await callZhipuAPI(message)
-  } else if (settings.provider === 'siliconflow') {
-    return await callSiliconFlowAPI(message)
-  } else if (settings.provider === 'groq') {
-    return await callGroqAPI(message)
+  // 对于智谱AI、硅基流动、Groq，使用后端代理
+  if (['zhipu', 'siliconflow', 'groq'].includes(settings.provider)) {
+    return await callAIViaBackend(message)
   } else if (settings.provider === 'cohere') {
     return await callCohereAPI(message)
   } else {
@@ -476,120 +491,36 @@ const callAI = async (message) => {
   }
 }
 
-// 智谱AI API 调用
-const callZhipuAPI = async (message) => {
-  const response = await fetch('https://open.bigmodel.cn/api/paas/v4/chat/completions', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${settings.apiKey}`
-    },
-    body: JSON.stringify({
-      model: settings.model,
-      messages: [
-        {
-          role: 'system',
-          content: '你是一个友好的学习助手，专门帮助用户理解编程和技术知识。请用简洁、清晰的中文回答问题，并在适当时提供代码示例。'
-        },
-        ...messages.value.slice(-5).map(m => ({
-          role: m.role,
-          content: m.content
-        })),
-        {
-          role: 'user',
-          content: message
-        }
-      ],
-      temperature: 0.7,
-      max_tokens: 2048
-    })
-  })
-
-  if (!response.ok) {
-    const error = await response.json()
-    throw new Error(error.error?.message || '请求失败')
+// 通过后端代理调用 AI（解决 CORS 问题）
+const callAIViaBackend = async (message) => {
+  const { chatWithAI } = await import('@/api/ai.js')
+  
+  const requestData = {
+    provider: settings.provider,
+    apiKey: settings.apiKey,
+    model: settings.model,
+    messages: [
+      {
+        role: 'system',
+        content: '你是一个友好的学习助手，专门帮助用户理解编程和技术知识。请用简洁、清晰的中文回答问题，并在适当时提供代码示例。'
+      },
+      ...messages.value.slice(-5).map(m => ({
+        role: m.role,
+        content: m.content
+      })),
+      {
+        role: 'user',
+        content: message
+      }
+    ]
   }
-
-  const data = await response.json()
-  return data.choices[0].message.content
+  
+  const response = await chatWithAI(requestData)
+  return response.data.content
 }
 
-// 硅基流动 API 调用
-const callSiliconFlowAPI = async (message) => {
-  const response = await fetch('https://api.siliconflow.cn/v1/chat/completions', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${settings.apiKey}`
-    },
-    body: JSON.stringify({
-      model: settings.model,
-      messages: [
-        {
-          role: 'system',
-          content: '你是一个友好的学习助手，专门帮助用户理解编程和技术知识。请用简洁、清晰的中文回答问题，并在适当时提供代码示例。'
-        },
-        ...messages.value.slice(-5).map(m => ({
-          role: m.role,
-          content: m.content
-        })),
-        {
-          role: 'user',
-          content: message
-        }
-      ],
-      temperature: 0.7,
-      max_tokens: 2048,
-      stream: false
-    })
-  })
-
-  if (!response.ok) {
-    const error = await response.json()
-    throw new Error(error.error?.message || '请求失败')
-  }
-
-  const data = await response.json()
-  return data.choices[0].message.content
-}
-
-// Groq API 调用
-const callGroqAPI = async (message) => {
-  const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${settings.apiKey}`
-    },
-    body: JSON.stringify({
-      model: settings.model,
-      messages: [
-        {
-          role: 'system',
-          content: '你是一个友好的学习助手，专门帮助用户理解编程和技术知识。请用简洁、清晰的中文回答问题，并在适当时提供代码示例。'
-        },
-        ...messages.value.slice(-5).map(m => ({
-          role: m.role,
-          content: m.content
-        })),
-        {
-          role: 'user',
-          content: message
-        }
-      ],
-      temperature: 0.7,
-      max_tokens: 2048
-    })
-  })
-
-  if (!response.ok) {
-    const error = await response.json()
-    throw new Error(error.error?.message || '请求失败')
-  }
-
-  const data = await response.json()
-  return data.choices[0].message.content
-}
+// 注意：智谱AI、硅基流动、Groq 的调用已移至后端代理
+// 以下保留 Cohere 和 HuggingFace 的直接调用（它们支持前端 CORS）
 
 // Cohere API 调用
 const callCohereAPI = async (message) => {

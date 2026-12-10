@@ -211,7 +211,7 @@ const selectImage = (quill) => {
       // 上传图片到服务器
       const imageUrl = await uploadNoteImage(file)
       
-      // 拼接 /api 前缀（Vite 会代理到后端）
+      // 拼接完整的访问路径（生产环境和开发环境都需要 /api 前缀）
       const fullUrl = '/api' + imageUrl
       
       // 插入图片到编辑器

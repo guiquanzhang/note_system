@@ -59,12 +59,21 @@ public class WebConfig implements WebMvcConfigurer {
             uploadDir = new File(System.getProperty("user.dir"), uploadPath);
         }
         
-        // 构建资源路径（Windows需要file:///格式）
-        String resourceLocation = "file:///" + uploadDir.getAbsolutePath().replace("\\", "/") + "/";
+        // 构建资源路径
+        String resourceLocation;
+        if (System.getProperty("os.name").toLowerCase().contains("win")) {
+            // Windows系统使用 file:/// 格式
+            resourceLocation = "file:///" + uploadDir.getAbsolutePath().replace("\\", "/") + "/";
+        } else {
+            // Linux/Mac系统使用 file: 格式
+            resourceLocation = "file:" + uploadDir.getAbsolutePath() + "/";
+        }
         
         log.info("静态资源映射: /uploads/** -> {}", resourceLocation);
         
+        // 映射静态资源路径
         registry.addResourceHandler("/uploads/**")
-                .addResourceLocations(resourceLocation);
+                .addResourceLocations(resourceLocation)
+                .setCachePeriod(3600); // 缓存1小时
     }
 }
