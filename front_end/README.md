@@ -34,6 +34,12 @@ npm run dev
 npm run build
 ```
 
+## 发布和旧书签
+
+Render Static Site 的 Root Directory 填 `front_end`，Build Command 填 `npm ci && npm run build`，Publish Directory 填 `dist`。该配置假设前端独占域名根路径。手工发布时，将本次构建的整个 `front_end/dist/` 作为同一版本通过 HTTP(S) 提供服务。毕业设计目录中的 `dist/` 是单独保存的交付快照。
+
+新书签形如 `/#/ai-assistant`。构建还会生成 `ai-assistant/index.html` 等固定旧入口，静态服务器需启用目录首页。对于 `/notes/42` 和 `/notes/42/edit` 等含动态 ID 的旧书签，在 Render 的 Redirects/Rewrites 中设置 Source `/notes/*`、Destination `/index.html`、Action `Rewrite`。该规则让应用在原网址启动，再将路径、查询参数和锚点迁移到 hash。发布后可直接打开 `/ai-assistant`、`/ai-assistant/index.html` 和 `/notes/42/edit`，登录后应返回原页面，刷新后地址仍有效。
+
 ## 预览生产构建
 
 ```bash

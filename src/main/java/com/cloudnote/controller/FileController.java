@@ -72,11 +72,11 @@ public class FileController {
 
             // 返回文件访问URL
             String fileUrl = accessUrl + "/avatars/" + filename;
-            log.info("文件上传成功: {}", fileUrl);
+            log.info("文件上传成功");
 
             return Result.success(fileUrl);
         } catch (IOException e) {
-            log.error("文件上传失败", e);
+            log.error("文件上传失败（{}）", e.getClass().getSimpleName());
             return Result.error("文件上传失败: " + e.getMessage());
         }
     }
@@ -124,11 +124,11 @@ public class FileController {
 
             // 返回文件访问URL
             String fileUrl = accessUrl + "/notes/" + filename;
-            log.info("笔记图片上传成功: {}", fileUrl);
+            log.info("笔记图片上传成功");
 
             return Result.success(fileUrl);
         } catch (IOException e) {
-            log.error("笔记图片上传失败", e);
+            log.error("笔记图片上传失败（{}）", e.getClass().getSimpleName());
             return Result.error("文件上传失败: " + e.getMessage());
         }
     }
@@ -146,11 +146,11 @@ public class FileController {
 
             // 删除文件
             Files.deleteIfExists(filePath);
-            log.info("文件删除成功: {}", url);
+            log.info("文件删除成功");
 
             return Result.success();
         } catch (IOException e) {
-            log.error("文件删除失败", e);
+            log.error("文件删除失败（{}）", e.getClass().getSimpleName());
             return Result.error("文件删除失败: " + e.getMessage());
         }
     }

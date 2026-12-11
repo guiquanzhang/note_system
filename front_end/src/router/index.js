@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory } from 'vue-router'
 import auth from '@/utils/auth'
 
 const routes = [
@@ -157,8 +157,16 @@ const routes = [
   }
 ]
 
+// 同时处理静态目录入口和服务器重写到首页的旧链接。
+const { pathname, search, hash } = window.location
+if (pathname !== '/') {
+  const page = pathname.replace(/\/index\.html$/, '').replace(/\/$/, '') || '/'
+  const target = hash.startsWith('#/') ? hash : `#${page}${search}${hash}`
+  window.history.replaceState(window.history.state, '', `/${target}`)
+}
+
 const router = createRouter({
-  history: createWebHistory(),
+  history: createWebHashHistory('/'),
   routes
 })
 
@@ -184,7 +192,7 @@ router.beforeEach((to, from, next) => {
 
   // 如果未登录，访问需要登录的页面，重定向到登录页
   if (!isAuthenticated && to.meta.requiresAuth) {
-    next('/login')
+    next({ name: 'Login', query: { redirect: to.fullPath } })
     return
   }
 

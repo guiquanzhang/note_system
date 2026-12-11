@@ -26,11 +26,9 @@ request.interceptors.request.use(
       config.headers.Authorization = `Bearer ${token}`
     }
     
-    console.log('📤 发送请求:', config.method.toUpperCase(), config.url)
     return config
   },
   (error) => {
-    console.error('❌ 请求错误:', error)
     return Promise.reject(error)
   }
 )
@@ -38,8 +36,6 @@ request.interceptors.request.use(
 // 响应拦截器
 request.interceptors.response.use(
   (response) => {
-    console.log('📥 收到响应:', response.config.url, response.data)
-    
     const { code, message, data } = response.data
 
     // 根据后端返回的 code 判断请求是否成功
@@ -52,8 +48,6 @@ request.interceptors.response.use(
     }
   },
   (error) => {
-    console.error('❌ 响应错误:', error)
-
     // HTTP 错误处理
     if (error.response) {
       const { status, data } = error.response

@@ -19,7 +19,7 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(RuntimeException.class)
     public Result<Void> handleRuntimeException(RuntimeException e) {
-        log.error("业务异常：", e);
+        log.error("业务异常：{}", e.getClass().getSimpleName());
         return Result.error(e.getMessage());
     }
 
@@ -28,7 +28,7 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler({MethodArgumentNotValidException.class, BindException.class})
     public Result<Void> handleValidException(Exception e) {
-        log.error("参数校验异常：", e);
+        log.error("参数校验异常：{}", e.getClass().getSimpleName());
         String message = "参数校验失败";
         if (e instanceof MethodArgumentNotValidException) {
             MethodArgumentNotValidException ex = (MethodArgumentNotValidException) e;
@@ -49,7 +49,7 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(Exception.class)
     public Result<Void> handleException(Exception e) {
-        log.error("系统异常：", e);
+        log.error("系统异常：{}", e.getClass().getSimpleName());
         return Result.error("系统异常，请联系管理员");
     }
 }

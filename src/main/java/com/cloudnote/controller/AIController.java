@@ -30,7 +30,7 @@ public class AIController {
             String model = (String) request.get("model");
             List<Map<String, String>> messages = (List<Map<String, String>>) request.get("messages");
 
-            log.info("AI 请求 - Provider: {}, Model: {}", provider, model);
+            log.info("AI 请求");
 
             // 根据不同提供商调用不同的 API
             String responseContent;
@@ -56,7 +56,7 @@ public class AIController {
             return Result.success(result);
 
         } catch (Exception e) {
-            log.error("AI 调用失败", e);
+            log.error("AI 调用失败（{}）", e.getClass().getSimpleName());
             return Result.error("AI 调用失败: " + e.getMessage());
         }
     }

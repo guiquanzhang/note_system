@@ -101,8 +101,11 @@ const handleLogin = async () => {
     // 调用 Store 登录方法
     await userStore.login(loginForm)
 
-    // 登录成功，跳转到笔记列表
-    router.push('/notes')
+    // 仅返回站内受保护的页面，否则进入笔记列表
+    const target = router.currentRoute.value.query.redirect
+    const resume = typeof target === 'string' && /^\/(?!\/)/.test(target)
+      && router.resolve(target).meta.requiresAuth
+    await router.replace(resume ? target : '/notes')
   } catch (error) {
     console.error('登录失败:', error)
   } finally {

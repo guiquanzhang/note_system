@@ -314,13 +314,8 @@ const selectAvatar = () => {
       return
     }
     
+    const loading = ElMessage({ message: '正在上传图片...', type: 'info', duration: 0 })
     try {
-      // 显示上传提示
-      const loading = ElMessage({
-        message: '正在上传图片...',
-        type: 'info',
-        duration: 0
-      })
       
       // 上传图片到服务器
       const imageUrl = await uploadAvatar(file)
@@ -335,10 +330,11 @@ const selectAvatar = () => {
         basicForm.email = userInfo.email || ''
       }
       
-      loading.close()
       ElMessage.success('头像已上传，请点击保存按钮')
     } catch (error) {
       ElMessage.error('上传图片失败: ' + (error.message || '未知错误'))
+    } finally {
+      loading.close()
     }
   }
   
@@ -414,7 +410,7 @@ const savePassword = async () => {
     setTimeout(() => {
       // 清除登录状态
       localStorage.clear()
-      window.location.href = '/login'
+      window.location.replace('/#/login')
     }, 3000)
   } catch (error) {
     if (error !== false) {

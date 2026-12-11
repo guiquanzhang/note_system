@@ -97,7 +97,8 @@ import { ElMessage } from 'element-plus'
 import { ArrowLeft } from '@element-plus/icons-vue'
 import { QuillEditor } from '@vueup/vue-quill'
 import { uploadNoteImage } from '@/api/file'
-import { processNoteContent } from '@/utils/content'
+import { processNoteContent, normalizeContent } from '@/utils/content'
+import { displayUploadUrl } from '@/utils/uploadUrl'
 import { getTagList } from '@/api/tag'
 
 const router = useRouter()
@@ -211,8 +212,7 @@ const selectImage = (quill) => {
       // 上传图片到服务器
       const imageUrl = await uploadNoteImage(file)
       
-      // 拼接完整的访问路径（生产环境和开发环境都需要 /api 前缀）
-      const fullUrl = '/api' + imageUrl
+      const fullUrl = displayUploadUrl(imageUrl)
       
       // 插入图片到编辑器
       const range = quill.getSelection(true)
@@ -360,17 +360,6 @@ const loadNoteDetail = async () => {
     ElMessage.error('加载笔记失败')
     goBack()
   }
-}
-
-// 将内容中的 /api 前缀转换回相对路径（用于保存）
-const normalizeContent = (content) => {
-  if (!content) return ''
-  
-  // 将 /api/uploads/... 转换回 /uploads/...
-  return content.replace(
-    /src=["'](\/api)(\/uploads\/[^"']+)["']/gi,
-    'src="$2"'
-  )
 }
 
 // 保存笔记
