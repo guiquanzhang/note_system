@@ -19,7 +19,6 @@ export function getAvatarUrl(avatar) {
   }
   
   // 如果是相对路径，拼接后端地址
-  // 移除 /api 后缀（因为 API_BASE_URL 已经包含了）
-  const baseUrl = API_BASE_URL.replace('/api', '')
-  return `${baseUrl}${avatar}`
+  // API_BASE_URL 已包含 /api，直接拼接即可
+  return `${API_BASE_URL}${avatar}`
 }

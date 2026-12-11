@@ -5,8 +5,8 @@
 export const processNoteContent = (content) => {
   if (!content) return ''
   
-  // 使用 Vite 代理的 /api 路径
-  const apiBaseUrl = '/api'
+  // 生产环境使用完整后端地址,开发环境使用代理
+  const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || '/api'
   
   // 替换图片 src 中的相对路径为完整 URL
   // 匹配 <img src="/uploads/..."> 或 <img src="uploads/...">
@@ -15,6 +15,7 @@ export const processNoteContent = (content) => {
     (match, attrs, src) => {
       // 如果 src 不是以 / 开头，添加 /
       const normalizedSrc = src.startsWith('/') ? src : '/' + src
+      // 生产环境直接拼接完整URL,开发环境使用代理路径
       return `<img${attrs}src="${apiBaseUrl}${normalizedSrc}"`
     }
   )
