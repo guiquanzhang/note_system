@@ -75,6 +75,19 @@ const routes = [
     ]
   },
 
+  // 笔记分析
+  {
+    path: '/analytics',
+    component: () => import('@/layout/MainLayout.vue'),
+    meta: { requiresAuth: true },
+    children: [{
+      path: '',
+      name: 'Analytics',
+      component: () => import('@/views/analytics/Index.vue'),
+      meta: { title: '笔记分析' }
+    }]
+  },
+
   // 搜索路由
   {
     path: '/search',
