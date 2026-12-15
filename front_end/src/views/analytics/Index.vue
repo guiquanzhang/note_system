@@ -1,5 +1,5 @@
 <template>
-  <main class="analysis-page">
+  <main class="analysis-page" :class="{ 'theme-dark': isDark, 'theme-blue': isBlue }">
     <header class="page-heading">
       <div><p class="eyebrow">NOTEBOOK / OVERVIEW</p><h1>笔记分析</h1><p>只统计你自己的记录，不读取正文内容。</p></div>
       <button type="button" class="refresh" :disabled="loading" @click="load">{{ loading ? '更新中' : '↻ 刷新' }}</button>
@@ -35,9 +35,15 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import { getNoteAnalytics } from '@/api/analytics'
+
 const data = ref(null)
 const loading = ref(false)
 const error = ref('')
+
+// 检测当前主题
+const isDark = computed(() => document.documentElement.classList.contains('dark') && !document.documentElement.classList.contains('blue'))
+const isBlue = computed(() => document.documentElement.classList.contains('blue'))
+
 const weekTotal = computed(() => (data.value?.days || []).reduce((sum, item) => sum + item.count, 0))
 const maxDay = computed(() => Math.max(1, ...(data.value?.days || []).map(item => item.count)))
 const maxCategory = computed(() => Math.max(1, ...(data.value?.categories || []).map(item => item.count)))
@@ -54,7 +60,33 @@ onMounted(load)
 <style scoped>
 .analysis-page{--ink:#17344b;--muted:#60727c;--line:#d9dfdc;--accent:#26706d;min-height:100%;padding:40px clamp(20px,5vw,68px);color:var(--ink);background:#f5f5f0}.page-heading,.section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}.page-heading{padding-bottom:25px;border-bottom:1px solid var(--ink)}.eyebrow{margin:0 0 8px;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:1.2px}.page-heading h1{margin:0;font-family:'Noto Serif SC','Songti SC',serif;font-size:34px}.page-heading p:last-child,.section-heading>span,.footnote{color:var(--muted);font-size:14px}.refresh,.error button{border:1px solid var(--ink);background:transparent;color:var(--ink);padding:10px 16px;cursor:pointer}.refresh:disabled{opacity:.55}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}.metrics article{display:grid;grid-template-columns:1fr auto;align-items:baseline;padding:24px 18px 23px 0;border-right:1px solid var(--line)}.metrics article+article{padding-left:24px}.metrics article:last-child{border:0}.metrics span{color:var(--muted);font-size:14px}.metrics strong{grid-column:2;grid-row:1/3;font-family:Georgia,serif;font-size:42px;font-weight:400}.metrics small{color:var(--muted);font-size:12px}.details{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;padding-top:30px}.report{min-width:0;padding:22px 24px;border:1px solid var(--line);background:#fffefa}.section-heading{align-items:center;padding-bottom:17px;border-bottom:1px solid var(--line)}.section-heading h2{margin:0;font-family:'Noto Serif SC','Songti SC',serif;font-size:21px}.chart{height:225px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;padding-top:18px}.bar-column{display:grid;grid-template-rows:20px 1fr 24px;justify-items:center;gap:7px;color:var(--muted);font-size:12px}.bar-column strong{font-weight:500;color:var(--ink)}.bar-track{width:min(34px,70%);height:100%;display:flex;align-items:flex-end;background:#f0f1ed}.bar-track i{width:100%;background:var(--accent);transition:height .25s}.categories ol{list-style:none;margin:0;padding:8px 0}.categories li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 0}.rank{color:#87969a;font:13px Georgia,serif}.category-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.count{font-variant-numeric:tabular-nums}.track{grid-column:2/4;height:3px;background:#eef0ec}.track i{display:block;height:100%;background:var(--accent)}.empty,.loading{padding:35px 0;color:var(--muted)}.footnote{margin-top:20px}.error{padding:18px;background:#fff3ef;color:#9d402f}.error button{margin-left:12px;border-color:#9d402f;color:#9d402f}
 
-/* 暗色主题适配 */
+/* 暗色主题适配 - 使用组件class */
+.analysis-page.theme-dark{--ink:#e5e5e5 !important;--muted:#a8a8a8 !important;--line:#3c3c3c !important;--accent:#6cb8b5 !important;background:var(--bg-color) !important;color:var(--text-color) !important}
+.analysis-page.theme-dark .report{background:var(--card-bg-color) !important;border-color:var(--border-color) !important}
+.analysis-page.theme-dark .bar-track{background:rgba(255,255,255,0.05) !important}
+.analysis-page.theme-dark .track{background:rgba(255,255,255,0.05) !important}
+.analysis-page.theme-dark .error{background:rgba(245,108,108,0.1) !important;color:#f56c6c !important}
+.analysis-page.theme-dark .error button{border-color:#f56c6c !important;color:#f56c6c !important}
+.analysis-page.theme-dark .refresh{border-color:var(--border-color) !important;color:var(--text-color) !important}
+.analysis-page.theme-dark .page-heading{border-bottom-color:var(--border-color) !important}
+.analysis-page.theme-dark .metrics{border-bottom-color:var(--border-color) !important}
+.analysis-page.theme-dark .metrics article{border-right-color:var(--border-color) !important}
+.analysis-page.theme-dark .section-heading{border-bottom-color:var(--border-color) !important}
+
+/* 护眼蓝主题适配 - 使用组件class */
+.analysis-page.theme-blue{--ink:#d4e4f0 !important;--muted:#8fa8bd !important;--line:#3e5566 !important;--accent:#7cb8d8 !important;background:var(--bg-color) !important;color:var(--text-color) !important}
+.analysis-page.theme-blue .report{background:var(--card-bg-color) !important;border-color:var(--border-color) !important}
+.analysis-page.theme-blue .bar-track{background:rgba(124,184,216,0.08) !important}
+.analysis-page.theme-blue .track{background:rgba(124,184,216,0.08) !important}
+.analysis-page.theme-blue .error{background:rgba(245,108,108,0.1) !important;color:#f56c6c !important}
+.analysis-page.theme-blue .error button{border-color:#f56c6c !important;color:#f56c6c !important}
+.analysis-page.theme-blue .refresh{border-color:var(--border-color) !important;color:var(--text-color) !important}
+.analysis-page.theme-blue .page-heading{border-bottom-color:var(--border-color) !important}
+.analysis-page.theme-blue .metrics{border-bottom-color:var(--border-color) !important}
+.analysis-page.theme-blue .metrics article{border-right-color:var(--border-color) !important}
+.analysis-page.theme-blue .section-heading{border-bottom-color:var(--border-color) !important}
+
+/* 暗色主题适配 - 使用html class (备用) */
 :global(html.dark) .analysis-page{--ink:#e5e5e5 !important;--muted:#a8a8a8 !important;--line:#3c3c3c !important;--accent:#6cb8b5 !important;background:var(--bg-color) !important;color:var(--text-color) !important}
 :global(html.dark) .report{background:var(--card-bg-color) !important;border-color:var(--border-color) !important}
 :global(html.dark) .bar-track{background:rgba(255,255,255,0.05) !important}
@@ -67,7 +99,7 @@ onMounted(load)
 :global(html.dark) .metrics article{border-right-color:var(--border-color) !important}
 :global(html.dark) .section-heading{border-bottom-color:var(--border-color) !important}
 
-/* 护眼蓝主题适配 */
+/* 护眼蓝主题适配 - 使用html class (备用) */
 :global(html.blue) .analysis-page{--ink:#d4e4f0 !important;--muted:#8fa8bd !important;--line:#3e5566 !important;--accent:#7cb8d8 !important;background:var(--bg-color) !important;color:var(--text-color) !important}
 :global(html.blue) .report{background:var(--card-bg-color) !important;border-color:var(--border-color) !important}
 :global(html.blue) .bar-track{background:rgba(124,184,216,0.08) !important}
