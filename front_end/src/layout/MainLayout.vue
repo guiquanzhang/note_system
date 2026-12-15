@@ -38,7 +38,7 @@
           <p v-if="categoryStore.loading">加载中…</p>
           <template v-else-if="categoryStore.hasCategories">
             <button v-for="category in categoryStore.categoryList" :key="category.categoryId" class="category-item" type="button" @click="navigate({ path: '/notes', query: { categoryId: category.categoryId } })">
-              <el-icon><Folder /></el-icon><span>{{ category.name }}</span><span class="count">{{ category.count || 0 }}</span>
+              <el-icon><Folder /></el-icon><span>{{ category.name }}</span>
             </button>
           </template>
           <p v-else>暂无分类</p>
