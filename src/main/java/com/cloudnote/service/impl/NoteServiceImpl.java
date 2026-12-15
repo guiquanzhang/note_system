@@ -167,17 +167,19 @@ public class NoteServiceImpl implements NoteService {
     @Override
     public Page<Note> searchNotes(Integer userId, String keyword, Integer pageNum, Integer pageSize) {
         Page<Note> page = new Page<>(pageNum, pageSize);
-        LambdaQueryWrapper<Note> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(Note::getUserId, userId)
-               .eq(Note::getDeleted, 0) // 只搜索未删除的笔记
-               .and(w -> w.like(Note::getTitle, keyword).or().like(Note::getContent, keyword))
-               .orderByDesc(Note::getUpdatedAt);
-        Page<Note> result = noteMapper.selectPage(page, wrapper);
         
-        // 以标签关联表为准返回标签名称，兼容历史笔记中未维护关联的情况。
-        result.getRecords().forEach(this::fillTags);
+        // 使用自定义SQL搜索（支持标题、内容、分类名、标签名）
+        int offset = (pageNum - 1) * pageSize;
+        List<Note> records = noteMapper.searchNotes(userId, keyword, offset, pageSize);
+        Long total = noteMapper.countSearchResults(userId, keyword);
         
-        return result;
+        page.setRecords(records);
+        page.setTotal(total);
+        
+        // 补充标签信息
+        records.forEach(this::fillTags);
+        
+        return page;
     }
 
     @Override

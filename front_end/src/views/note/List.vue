@@ -5,12 +5,12 @@
       <el-button type="primary" :icon="Plus" @click="createNote">新建笔记</el-button>
     </header>
     <form class="search-bar" role="search" @submit.prevent="handleSearch">
-      <el-input v-model="searchKeyword" aria-label="搜索笔记标题或内容" placeholder="搜索笔记标题或内容" :prefix-icon="Search" clearable @clear="handleSearch">
+      <el-input v-model="searchKeyword" aria-label="搜索笔记标题、内容、分类或标签" placeholder="搜索笔记标题、内容、分类或标签" :prefix-icon="Search" clearable @clear="handleSearch">
         <template #append><el-button native-type="submit">搜索</el-button></template>
       </el-input>
     </form>
     <section v-loading="noteStore.loading" class="note-list" aria-label="笔记列表">
-      <div class="list-caption"><strong>{{ keyword ? '搜索结果' : '笔记目录' }}</strong><span>{{ noteStore.total }} 篇</span></div>
+      <div class="list-caption"><strong>{{ keyword ? '搜索结果' : '笔记目录' }}</strong></div>
       <el-empty v-if="!noteStore.hasNotes && !noteStore.loading" :description="keyword ? '没有找到匹配的笔记' : '还没有笔记'">
         <el-button v-if="keyword" @click="resetSearch">查看全部笔记</el-button>
         <el-button v-else type="primary" @click="createNote">创建笔记</el-button>

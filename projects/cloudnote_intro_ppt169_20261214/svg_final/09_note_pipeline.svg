@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="cardGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F8FAFC" />
+    </linearGradient>
+  </defs>
+
+  <g id="background">
+    <rect width="1280" height="720" fill="#FFFFFF" />
+    <rect x="0" y="0" width="1280" height="6" fill="#D97757" />
+  </g>
+
+  <g id="header">
+    <text x="60" y="50" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" font-weight="700" fill="#D97757" letter-spacing="2">CORE NOTE PIPELINE 08</text>
+    <text x="60" y="105" font-family="Microsoft YaHei, Arial, sans-serif" font-size="34" font-weight="700" fill="#1A1A2E">保存一篇笔记时，系统同时维护标签关系与回收状态</text>
+    <line x1="60" y1="132" x2="1220" y2="132" stroke="#E2E8F0" stroke-width="1.5" />
+  </g>
+
+  <g id="save-pipeline">
+    <g id="save-step-edit">
+      <path fill="url(#cardGradient)" stroke="#E2E8F0" stroke-width="1" d="M72,176 H256 A12,12 0 0 1 268,188 V416 A12,12 0 0 1 256,428 H72 A12,12 0 0 1 60,416 V188 A12,12 0 0 1 72,176 Z" />
+      <path fill="#D97757" d="M63,176 H265 A3,3 0 0 1 268,179 V179 A3,3 0 0 1 265,182 H63 A3,3 0 0 1 60,179 V179 A3,3 0 0 1 63,176 Z" />
+      <circle cx="164" cy="225" r="28" fill="#D97757" fill-opacity="0.12" />
+      
+  <g transform="translate(149.0, 210.0) scale(1.875)" fill="#D97757">
+    <path d="M8.29289 3.70711L1 11V15H5L12.2929 7.70711L8.29289 3.70711Z" />
+    <path d="M9.70711 2.29289L13.7071 6.29289L15.1716 4.82843C15.702 4.29799 16 3.57857 16 2.82843C16 1.26633 14.7337 0 13.1716 0C12.4214 0 11.702 0.297995 11.1716 0.828428L9.70711 2.29289Z" />
+  </g>
+      <text x="164" y="280" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="21" font-weight="700" fill="#1A1A2E">编辑内容</text>
+      <text x="164" y="325" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#64748B">标题、正文</text>
+      <text x="164" y="352" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#64748B">分类、标签</text>
+      <text x="164" y="400" text-anchor="middle" font-family="Consolas, Microsoft YaHei, monospace" font-size="14" fill="#D97757">Quill HTML</text>
+    </g>
+
+    <g id="save-step-parse">
+      <path fill="url(#cardGradient)" stroke="#E2E8F0" stroke-width="1" d="M310,176 H494 A12,12 0 0 1 506,188 V416 A12,12 0 0 1 494,428 H310 A12,12 0 0 1 298,416 V188 A12,12 0 0 1 310,176 Z" />
+      <path fill="#4A90D9" d="M301,176 H503 A3,3 0 0 1 506,179 V179 A3,3 0 0 1 503,182 H301 A3,3 0 0 1 298,179 V179 A3,3 0 0 1 301,176 Z" />
+      <circle cx="402" cy="225" r="28" fill="#4A90D9" fill-opacity="0.12" />
+      
+  <g transform="translate(387.0, 210.0) scale(1.875)" fill="#4A90D9">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M16 8L8 0H0V8L8 16L16 8ZM4.5 6C5.32843 6 6 5.32843 6 4.5C6 3.67157 5.32843 3 4.5 3C3.67157 3 3 3.67157 3 4.5C3 5.32843 3.67157 6 4.5 6Z" />
+  </g>
+      <text x="402" y="280" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="21" font-weight="700" fill="#1A1A2E">解析标签</text>
+      <text x="402" y="325" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#64748B">逗号拆分</text>
+      <text x="402" y="352" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#64748B">去重并过滤空值</text>
+      <text x="402" y="400" text-anchor="middle" font-family="Consolas, Microsoft YaHei, monospace" font-size="14" fill="#4A90D9">split / distinct</text>
+    </g>
+
+    <g id="save-step-note">
+      <path fill="url(#cardGradient)" stroke="#E2E8F0" stroke-width="1" d="M548,176 H732 A12,12 0 0 1 744,188 V416 A12,12 0 0 1 732,428 H548 A12,12 0 0 1 536,416 V188 A12,12 0 0 1 548,176 Z" />
+      <path fill="#10B981" d="M539,176 H741 A3,3 0 0 1 744,179 V179 A3,3 0 0 1 741,182 H539 A3,3 0 0 1 536,179 V179 A3,3 0 0 1 539,176 Z" />
+      <circle cx="640" cy="225" r="28" fill="#10B981" fill-opacity="0.12" />
+      
+  <g transform="translate(625.0, 210.0) scale(1.875)" fill="#10B981">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M9 0H2V16H14V5L9 0ZM7 6V8H5V10H7V12H9V10H11V8H9V6H7Z" />
+  </g>
+      <text x="640" y="280" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="21" font-weight="700" fill="#1A1A2E">写入笔记</text>
+      <text x="640" y="325" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#64748B">insert note</text>
+      <text x="640" y="352" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#64748B">记录当前 user_id</text>
+      <text x="640" y="400" text-anchor="middle" font-family="Consolas, Microsoft YaHei, monospace" font-size="14" fill="#10B981">createNote()</text>
+    </g>
+
+    <g id="save-step-tag">
+      <path fill="url(#cardGradient)" stroke="#E2E8F0" stroke-width="1" d="M786,176 H970 A12,12 0 0 1 982,188 V416 A12,12 0 0 1 970,428 H786 A12,12 0 0 1 774,416 V188 A12,12 0 0 1 786,176 Z" />
+      <path fill="#4A90D9" d="M777,176 H979 A3,3 0 0 1 982,179 V179 A3,3 0 0 1 979,182 H777 A3,3 0 0 1 774,179 V179 A3,3 0 0 1 777,176 Z" />
+      <circle cx="878" cy="225" r="28" fill="#4A90D9" fill-opacity="0.12" />
+      
+  <g transform="translate(863.0, 210.0) scale(1.875)" fill="#4A90D9">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M11.1922 12.6064C10.0236 13.4816 8.57234 14 7 14C3.13401 14 0 10.866 0 7C0 3.13401 3.13401 0 7 0C10.866 0 14 3.13401 14 7C14 8.57234 13.4816 10.0236 12.6064 11.1922L15.7071 14.2929L14.2929 15.7071L11.1922 12.6064ZM5.58579 8.41421L4.17157 9.82843C2.60948 8.26633 2.60948 5.73367 4.17157 4.17157C5.73367 2.60948 8.26633 2.60948 9.82843 4.17157L8.41421 5.58579C7.63316 4.80474 6.36683 4.80474 5.58579 5.58579C4.80474 6.36684 4.80474 7.63316 5.58579 8.41421Z" />
+  </g>
+      <text x="878" y="280" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="21" font-weight="700" fill="#1A1A2E">查找或创建</text>
+      <text x="878" y="325" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#64748B">按 user_id 查询 tag</text>
+      <text x="878" y="352" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#64748B">不存在则自动创建</text>
+      <text x="878" y="400" text-anchor="middle" font-family="Consolas, Microsoft YaHei, monospace" font-size="14" fill="#4A90D9">selectByName()</text>
+    </g>
+
+    <g id="save-step-relation">
+      <path fill="url(#cardGradient)" stroke="#E2E8F0" stroke-width="1" d="M1024,176 H1208 A12,12 0 0 1 1220,188 V416 A12,12 0 0 1 1208,428 H1024 A12,12 0 0 1 1012,416 V188 A12,12 0 0 1 1024,176 Z" />
+      <path fill="#D97757" d="M1015,176 H1217 A3,3 0 0 1 1220,179 V179 A3,3 0 0 1 1217,182 H1015 A3,3 0 0 1 1012,179 V179 A3,3 0 0 1 1015,176 Z" />
+      <circle cx="1116" cy="225" r="28" fill="#D97757" fill-opacity="0.12" />
+      
+  <g transform="translate(1101.0, 210.0) scale(1.875)" fill="#D97757">
+    <path d="M13.1371 6.91018C13.4184 6.7695 13.7123 6.59981 14 6.40001V8C14 9.65685 11.3137 11 8 11C4.68629 11 2 9.65685 2 8V6.40001C2.28772 6.59981 2.58158 6.7695 2.86293 6.91018C4.28096 7.61919 6.09998 8 8 8C9.90002 8 11.719 7.61919 13.1371 6.91018Z" />
+    <path d="M2 11.4V13C2 14.6569 4.68629 16 8 16C11.3137 16 14 14.6569 14 13V11.4C13.7123 11.5998 13.4184 11.7695 13.1371 11.9102C11.719 12.6192 9.90002 13 8 13C6.09998 13 4.28096 12.6192 2.86293 11.9102C2.58158 11.7695 2.28772 11.5998 2 11.4Z" />
+    <path d="M8 0C11.3137 0 14 1.34315 14 3C14 4.65685 11.3137 6 8 6C4.68629 6 2 4.65685 2 3C2 1.34315 4.68629 0 8 0Z" />
+  </g>
+      <text x="1116" y="280" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="21" font-weight="700" fill="#1A1A2E">写入关联</text>
+      <text x="1116" y="325" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#64748B">insert note_tag</text>
+      <text x="1116" y="352" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#64748B">建立多对多关系</text>
+      <text x="1116" y="400" text-anchor="middle" font-family="Consolas, Microsoft YaHei, monospace" font-size="14" fill="#D97757">handleNoteTags()</text>
+    </g>
+  </g>
+
+  <g id="save-arrows">
+    <g id="save-arrow-1">
+      <line x1="274" y1="302" x2="288" y2="302" stroke="#94A3B8" stroke-width="2.5" />
+      <polygon points="296,302 287,297 287,307" fill="#94A3B8" />
+    </g>
+    <g id="save-arrow-2">
+      <line x1="512" y1="302" x2="526" y2="302" stroke="#94A3B8" stroke-width="2.5" />
+      <polygon points="534,302 525,297 525,307" fill="#94A3B8" />
+    </g>
+    <g id="save-arrow-3">
+      <line x1="750" y1="302" x2="764" y2="302" stroke="#94A3B8" stroke-width="2.5" />
+      <polygon points="772,302 763,297 763,307" fill="#94A3B8" />
+    </g>
+    <g id="save-arrow-4">
+      <line x1="988" y1="302" x2="1002" y2="302" stroke="#94A3B8" stroke-width="2.5" />
+      <polygon points="1010,302 1001,297 1001,307" fill="#94A3B8" />
+    </g>
+  </g>
+
+  <g id="recycle-state-panel">
+    <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" d="M72,466 H698 A12,12 0 0 1 710,478 V612 A12,12 0 0 1 698,624 H72 A12,12 0 0 1 60,612 V478 A12,12 0 0 1 72,466 Z" />
+    
+  <g transform="translate(82.0, 480.0) scale(1.625)" fill="#D97757">
+    <path d="M5.68623 0H10.3138L12.178 3.27835L13.9282 2.26789L14.4282 3.13392L13.3301 7.232L9.23203 6.13392L8.73203 5.26789L10.4459 4.27837L9.15033 2L6.84966 2L6.29552 2.97447L4.56343 1.97445L5.68623 0Z" />
+    <path d="M13.1649 9.05964L13.7039 10.0076L12.6055 12H9.99998L9.99998 9.99995H8.99998L5.99998 12.9999L8.99998 15.9999H9.99998L9.99998 14H13.7868L15.996 9.99242L14.8969 8.05962L13.1649 9.05964Z" />
+    <path d="M3.39445 12H4.49998V14H2.21325L0.00390625 9.99242L1.8446 6.75554L0.0717772 5.732L0.571776 4.86598L4.66986 3.7679L5.76793 7.86598L5.26793 8.732L3.57669 7.75556L2.29605 10.0076L3.39445 12Z" />
+  </g>
+    <text x="120" y="500" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" fill="#1A1A2E">回收站状态变化</text>
+
+    <g id="state-active">
+      <path fill="#FFFFFF" stroke="#10B981" stroke-width="1.5" d="M94,528 H244 A10,10 0 0 1 254,538 V578 A10,10 0 0 1 244,588 H94 A10,10 0 0 1 84,578 V538 A10,10 0 0 1 94,528 Z" />
+      <text x="169" y="553" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" font-weight="700" fill="#1A1A2E">活跃笔记</text>
+      <text x="169" y="577" text-anchor="middle" font-family="Consolas, Microsoft YaHei, monospace" font-size="14" fill="#10B981">deleted = 0</text>
+    </g>
+
+    <g id="state-trash">
+      <path fill="#FFF9F6" stroke="#D97757" stroke-width="1.5" d="M310,528 H460 A10,10 0 0 1 470,538 V578 A10,10 0 0 1 460,588 H310 A10,10 0 0 1 300,578 V538 A10,10 0 0 1 310,528 Z" />
+      <text x="385" y="553" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" font-weight="700" fill="#1A1A2E">回收站</text>
+      <text x="385" y="577" text-anchor="middle" font-family="Consolas, Microsoft YaHei, monospace" font-size="14" fill="#D97757">deleted = 1</text>
+    </g>
+
+    <g id="state-removed">
+      <path fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" d="M526,528 H676 A10,10 0 0 1 686,538 V578 A10,10 0 0 1 676,588 H526 A10,10 0 0 1 516,578 V538 A10,10 0 0 1 526,528 Z" />
+      <text x="601" y="553" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" font-weight="700" fill="#1A1A2E">已永久移除</text>
+      <text x="601" y="577" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#64748B">记录被物理删除</text>
+    </g>
+
+    <g id="state-arrow-delete">
+      <line x1="254" y1="558" x2="291" y2="558" stroke="#D97757" stroke-width="2.5" />
+      <polygon points="300,558 290,552 290,564" fill="#D97757" />
+      <text x="277" y="518" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="13" font-weight="600" fill="#D97757">删除</text>
+    </g>
+    <g id="state-arrow-permanent">
+      <line x1="470" y1="558" x2="507" y2="558" stroke="#64748B" stroke-width="2.5" />
+      <polygon points="516,558 506,552 506,564" fill="#64748B" />
+      <text x="493" y="518" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="13" font-weight="600" fill="#64748B">永久删除</text>
+    </g>
+    <g id="state-arrow-restore">
+      <polyline points="385,588 385,606 169,606 169,592" fill="none" stroke="#10B981" stroke-width="2" />
+      <polygon points="169,588 164,597 174,597" fill="#10B981" />
+      <path fill="#F8FAFC" d="M254,596 H300 A6,6 0 0 1 306,602 V610 A6,6 0 0 1 300,616 H254 A6,6 0 0 1 248,610 V602 A6,6 0 0 1 254,596 Z" />
+      <text x="277" y="611" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="13" font-weight="600" fill="#10B981">恢复笔记</text>
+    </g>
+  </g>
+
+  <g id="transaction-panel">
+    <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" d="M750,466 H1208 A12,12 0 0 1 1220,478 V612 A12,12 0 0 1 1208,624 H750 A12,12 0 0 1 738,612 V478 A12,12 0 0 1 750,466 Z" />
+    
+  <g transform="translate(760.0, 480.0) scale(1.625)" fill="#10B981">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M8 16L4.35009 13.3929C2.24773 11.8912 1 9.46667 1 6.88306V3L8 0L15 3V6.88306C15 9.46667 13.7523 11.8912 11.6499 13.3929L8 16ZM12.2071 5.70711L10.7929 4.29289L7 8.08579L5.20711 6.29289L3.79289 7.70711L7 10.9142L12.2071 5.70711Z" />
+  </g>
+    <text x="798" y="500" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" fill="#1A1A2E">事务与一致性</text>
+
+    <circle cx="772" cy="532" r="4" fill="#10B981" />
+    <text x="790" y="538" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#1A1A2E">创建或更新笔记时，笔记与标签关联处于同一事务</text>
+    <circle cx="772" cy="566" r="4" fill="#4A90D9" />
+    <text x="790" y="572" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#1A1A2E">更新笔记先删除旧关联，再写入新标签</text>
+    <circle cx="772" cy="600" r="4" fill="#D97757" />
+    <text x="790" y="606" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#1A1A2E">删除标签时同步清理 note_tag 关联</text>
+  </g>
+
+  <g id="footer">
+    <line x1="60" y1="672" x2="1220" y2="672" stroke="#E2E8F0" stroke-width="1" />
+    <text x="60" y="696" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#94A3B8">CloudNote 项目汇报</text>
+    <text x="640" y="696" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="13" fill="#64748B">09 / 12</text>
+    <text x="1220" y="696" text-anchor="end" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#94A3B8">2026.12.14</text>
+  </g>
+</svg>

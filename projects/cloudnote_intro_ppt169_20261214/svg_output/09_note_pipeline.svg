@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="cardGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+  </defs>
+
+  <g id="background">
+    <rect width="1280" height="720" fill="#FFFFFF"/>
+    <rect x="0" y="0" width="1280" height="6" fill="#D97757"/>
+  </g>
+
+  <g id="header">
+    <text x="60" y="50" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" font-weight="700" fill="#D97757" letter-spacing="2">CORE NOTE PIPELINE 08</text>
+    <text x="60" y="105" font-family="Microsoft YaHei, Arial, sans-serif" font-size="34" font-weight="700" fill="#1A1A2E">保存一篇笔记时，系统同时维护标签关系与回收状态</text>
+    <line x1="60" y1="132" x2="1220" y2="132" stroke="#E2E8F0" stroke-width="1.5"/>
+  </g>
+
+  <g id="save-pipeline">
+    <g id="save-step-edit">
+      <rect x="60" y="176" width="208" height="252" rx="12" fill="url(#cardGradient)" stroke="#E2E8F0" stroke-width="1"/>
+      <rect x="60" y="176" width="208" height="6" rx="3" fill="#D97757"/>
+      <circle cx="164" cy="225" r="28" fill="#D97757" fill-opacity="0.12"/>
+      <use data-icon="pencil" x="149" y="210" width="30" height="30" fill="#D97757"/>
+      <text x="164" y="280" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="21" font-weight="700" fill="#1A1A2E">编辑内容</text>
+      <text x="164" y="325" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#64748B">标题、正文</text>
+      <text x="164" y="352" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#64748B">分类、标签</text>
+      <text x="164" y="400" text-anchor="middle" font-family="Consolas, Microsoft YaHei, monospace" font-size="14" fill="#D97757">Quill HTML</text>
+    </g>
+
+    <g id="save-step-parse">
+      <rect x="298" y="176" width="208" height="252" rx="12" fill="url(#cardGradient)" stroke="#E2E8F0" stroke-width="1"/>
+      <rect x="298" y="176" width="208" height="6" rx="3" fill="#4A90D9"/>
+      <circle cx="402" cy="225" r="28" fill="#4A90D9" fill-opacity="0.12"/>
+      <use data-icon="tag" x="387" y="210" width="30" height="30" fill="#4A90D9"/>
+      <text x="402" y="280" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="21" font-weight="700" fill="#1A1A2E">解析标签</text>
+      <text x="402" y="325" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#64748B">逗号拆分</text>
+      <text x="402" y="352" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#64748B">去重并过滤空值</text>
+      <text x="402" y="400" text-anchor="middle" font-family="Consolas, Microsoft YaHei, monospace" font-size="14" fill="#4A90D9">split / distinct</text>
+    </g>
+
+    <g id="save-step-note">
+      <rect x="536" y="176" width="208" height="252" rx="12" fill="url(#cardGradient)" stroke="#E2E8F0" stroke-width="1"/>
+      <rect x="536" y="176" width="208" height="6" rx="3" fill="#10B981"/>
+      <circle cx="640" cy="225" r="28" fill="#10B981" fill-opacity="0.12"/>
+      <use data-icon="file-plus" x="625" y="210" width="30" height="30" fill="#10B981"/>
+      <text x="640" y="280" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="21" font-weight="700" fill="#1A1A2E">写入笔记</text>
+      <text x="640" y="325" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#64748B">insert note</text>
+      <text x="640" y="352" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#64748B">记录当前 user_id</text>
+      <text x="640" y="400" text-anchor="middle" font-family="Consolas, Microsoft YaHei, monospace" font-size="14" fill="#10B981">createNote()</text>
+    </g>
+
+    <g id="save-step-tag">
+      <rect x="774" y="176" width="208" height="252" rx="12" fill="url(#cardGradient)" stroke="#E2E8F0" stroke-width="1"/>
+      <rect x="774" y="176" width="208" height="6" rx="3" fill="#4A90D9"/>
+      <circle cx="878" cy="225" r="28" fill="#4A90D9" fill-opacity="0.12"/>
+      <use data-icon="magnifying-glass" x="863" y="210" width="30" height="30" fill="#4A90D9"/>
+      <text x="878" y="280" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="21" font-weight="700" fill="#1A1A2E">查找或创建</text>
+      <text x="878" y="325" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#64748B">按 user_id 查询 tag</text>
+      <text x="878" y="352" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#64748B">不存在则自动创建</text>
+      <text x="878" y="400" text-anchor="middle" font-family="Consolas, Microsoft YaHei, monospace" font-size="14" fill="#4A90D9">selectByName()</text>
+    </g>
+
+    <g id="save-step-relation">
+      <rect x="1012" y="176" width="208" height="252" rx="12" fill="url(#cardGradient)" stroke="#E2E8F0" stroke-width="1"/>
+      <rect x="1012" y="176" width="208" height="6" rx="3" fill="#D97757"/>
+      <circle cx="1116" cy="225" r="28" fill="#D97757" fill-opacity="0.12"/>
+      <use data-icon="database" x="1101" y="210" width="30" height="30" fill="#D97757"/>
+      <text x="1116" y="280" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="21" font-weight="700" fill="#1A1A2E">写入关联</text>
+      <text x="1116" y="325" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#64748B">insert note_tag</text>
+      <text x="1116" y="352" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#64748B">建立多对多关系</text>
+      <text x="1116" y="400" text-anchor="middle" font-family="Consolas, Microsoft YaHei, monospace" font-size="14" fill="#D97757">handleNoteTags()</text>
+    </g>
+  </g>
+
+  <g id="save-arrows">
+    <g id="save-arrow-1">
+      <line x1="274" y1="302" x2="288" y2="302" stroke="#94A3B8" stroke-width="2.5"/>
+      <polygon points="296,302 287,297 287,307" fill="#94A3B8"/>
+    </g>
+    <g id="save-arrow-2">
+      <line x1="512" y1="302" x2="526" y2="302" stroke="#94A3B8" stroke-width="2.5"/>
+      <polygon points="534,302 525,297 525,307" fill="#94A3B8"/>
+    </g>
+    <g id="save-arrow-3">
+      <line x1="750" y1="302" x2="764" y2="302" stroke="#94A3B8" stroke-width="2.5"/>
+      <polygon points="772,302 763,297 763,307" fill="#94A3B8"/>
+    </g>
+    <g id="save-arrow-4">
+      <line x1="988" y1="302" x2="1002" y2="302" stroke="#94A3B8" stroke-width="2.5"/>
+      <polygon points="1010,302 1001,297 1001,307" fill="#94A3B8"/>
+    </g>
+  </g>
+
+  <g id="recycle-state-panel">
+    <rect x="60" y="466" width="650" height="158" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <use data-icon="recycle" x="82" y="480" width="26" height="26" fill="#D97757"/>
+    <text x="120" y="500" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" fill="#1A1A2E">回收站状态变化</text>
+
+    <g id="state-active">
+      <rect x="84" y="528" width="170" height="60" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="1.5"/>
+      <text x="169" y="553" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" font-weight="700" fill="#1A1A2E">活跃笔记</text>
+      <text x="169" y="577" text-anchor="middle" font-family="Consolas, Microsoft YaHei, monospace" font-size="14" fill="#10B981">deleted = 0</text>
+    </g>
+
+    <g id="state-trash">
+      <rect x="300" y="528" width="170" height="60" rx="10" fill="#FFF9F6" stroke="#D97757" stroke-width="1.5"/>
+      <text x="385" y="553" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" font-weight="700" fill="#1A1A2E">回收站</text>
+      <text x="385" y="577" text-anchor="middle" font-family="Consolas, Microsoft YaHei, monospace" font-size="14" fill="#D97757">deleted = 1</text>
+    </g>
+
+    <g id="state-removed">
+      <rect x="516" y="528" width="170" height="60" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+      <text x="601" y="553" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" font-weight="700" fill="#1A1A2E">已永久移除</text>
+      <text x="601" y="577" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#64748B">记录被物理删除</text>
+    </g>
+
+    <g id="state-arrow-delete">
+      <line x1="254" y1="558" x2="291" y2="558" stroke="#D97757" stroke-width="2.5"/>
+      <polygon points="300,558 290,552 290,564" fill="#D97757"/>
+      <text x="277" y="518" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="13" font-weight="600" fill="#D97757">删除</text>
+    </g>
+    <g id="state-arrow-permanent">
+      <line x1="470" y1="558" x2="507" y2="558" stroke="#64748B" stroke-width="2.5"/>
+      <polygon points="516,558 506,552 506,564" fill="#64748B"/>
+      <text x="493" y="518" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="13" font-weight="600" fill="#64748B">永久删除</text>
+    </g>
+    <g id="state-arrow-restore">
+      <polyline points="385,588 385,606 169,606 169,592" fill="none" stroke="#10B981" stroke-width="2"/>
+      <polygon points="169,588 164,597 174,597" fill="#10B981"/>
+      <rect x="248" y="596" width="58" height="20" rx="6" fill="#F8FAFC"/>
+      <text x="277" y="611" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="13" font-weight="600" fill="#10B981">恢复笔记</text>
+    </g>
+  </g>
+
+  <g id="transaction-panel">
+    <rect x="738" y="466" width="482" height="158" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <use data-icon="shield-check" x="760" y="480" width="26" height="26" fill="#10B981"/>
+    <text x="798" y="500" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" fill="#1A1A2E">事务与一致性</text>
+
+    <circle cx="772" cy="532" r="4" fill="#10B981"/>
+    <text x="790" y="538" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#1A1A2E">创建或更新笔记时，笔记与标签关联处于同一事务</text>
+    <circle cx="772" cy="566" r="4" fill="#4A90D9"/>
+    <text x="790" y="572" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#1A1A2E">更新笔记先删除旧关联，再写入新标签</text>
+    <circle cx="772" cy="600" r="4" fill="#D97757"/>
+    <text x="790" y="606" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#1A1A2E">删除标签时同步清理 note_tag 关联</text>
+  </g>
+
+  <g id="footer">
+    <line x1="60" y1="672" x2="1220" y2="672" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="60" y="696" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#94A3B8">CloudNote 项目汇报</text>
+    <text x="640" y="696" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="13" fill="#64748B">09 / 12</text>
+    <text x="1220" y="696" text-anchor="end" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#94A3B8">2026.12.14</text>
+  </g>
+</svg>

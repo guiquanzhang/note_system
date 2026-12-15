@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="railGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A1A2E"/>
+      <stop offset="100%" stop-color="#16213E"/>
+    </linearGradient>
+    <linearGradient id="frontendGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+  </defs>
+
+  <g id="background">
+    <rect width="1280" height="720" fill="#FFFFFF"/>
+    <rect x="0" y="0" width="1280" height="6" fill="#D97757"/>
+  </g>
+
+  <g id="header">
+    <text x="60" y="50" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" font-weight="700" fill="#D97757" letter-spacing="2">SYSTEM ARCHITECTURE 05</text>
+    <text x="60" y="105" font-family="Microsoft YaHei, Arial, sans-serif" font-size="34" font-weight="700" fill="#1A1A2E">前后端分离架构把页面、业务与数据职责分开</text>
+    <line x1="60" y1="132" x2="1220" y2="132" stroke="#E2E8F0" stroke-width="1.5"/>
+  </g>
+
+  <g id="client-layer">
+    <rect x="60" y="166" width="840" height="52" rx="10" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+    <use data-icon="user" x="82" y="178" width="28" height="28" fill="#64748B"/>
+    <text x="126" y="199" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" fill="#1A1A2E">用户浏览器</text>
+    <text x="874" y="199" text-anchor="end" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">发起页面访问与交互</text>
+  </g>
+
+  <g id="frontend-layer">
+    <rect x="60" y="242" width="840" height="130" rx="12" fill="url(#frontendGradient)" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="60" y="242" width="6" height="130" rx="3" fill="#4A90D9"/>
+    <use data-icon="layers" x="88" y="262" width="32" height="32" fill="#4A90D9"/>
+    <text x="132" y="285" font-family="Microsoft YaHei, Arial, sans-serif" font-size="21" font-weight="700" fill="#1A1A2E">Vue 3 前端应用</text>
+    <text x="132" y="309" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">Vite 构建　Router 路由守卫　Pinia 状态管理</text>
+    <rect x="88" y="322" width="224" height="34" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="200" y="344" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" font-weight="600" fill="#1A1A2E">Element Plus 交互组件</text>
+    <rect x="326" y="322" width="224" height="34" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="438" y="344" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" font-weight="600" fill="#1A1A2E">Quill 富文本编辑</text>
+    <rect x="564" y="322" width="308" height="34" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="718" y="344" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" font-weight="600" fill="#1A1A2E">Marked 渲染 AI Markdown</text>
+  </g>
+
+  <g id="api-boundary">
+    <rect x="60" y="392" width="840" height="42" rx="10" fill="#1A1A2E"/>
+    <use data-icon="code" x="80" y="401" width="24" height="24" fill="#D97757"/>
+    <text x="120" y="419" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" font-weight="600" fill="#FFFFFF">Axios 统一请求　Bearer Token　Result&lt;T&gt; 统一响应</text>
+  </g>
+
+  <g id="backend-layer">
+    <rect x="60" y="454" width="840" height="120" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="60" y="454" width="6" height="120" rx="3" fill="#D97757"/>
+    <use data-icon="server" x="86" y="468" width="30" height="30" fill="#D97757"/>
+    <text x="128" y="490" font-family="Microsoft YaHei, Arial, sans-serif" font-size="21" font-weight="700" fill="#1A1A2E">Spring Boot 2.7.18 后端</text>
+    <text x="128" y="514" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">7 个控制器　DTO 参数校验　统一响应与全局异常</text>
+    <rect x="84" y="530" width="180" height="32" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="174" y="551" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" font-weight="600" fill="#1A1A2E">JWT 拦截器</text>
+    <rect x="276" y="530" width="180" height="32" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="366" y="551" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" font-weight="600" fill="#1A1A2E">Controller</text>
+    <rect x="468" y="530" width="180" height="32" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="558" y="551" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" font-weight="600" fill="#1A1A2E">Service</text>
+    <rect x="660" y="530" width="216" height="32" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="768" y="551" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" font-weight="600" fill="#1A1A2E">Mapper / MyBatis-Plus</text>
+  </g>
+
+  <g id="database-layer">
+    <rect x="60" y="594" width="840" height="46" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <use data-icon="database" x="82" y="605" width="26" height="26" fill="#4A90D9"/>
+    <text x="124" y="623" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" font-weight="700" fill="#1A1A2E">MySQL 8</text>
+    <text x="226" y="623" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#64748B">用户、笔记、分类、标签与关联数据</text>
+  </g>
+
+  <g id="vertical-connectors">
+    <line x1="480" y1="218" x2="480" y2="236" stroke="#94A3B8" stroke-width="2.5"/>
+    <polygon points="480,242 474,234 486,234" fill="#94A3B8"/>
+    <line x1="480" y1="372" x2="480" y2="386" stroke="#94A3B8" stroke-width="2.5"/>
+    <polygon points="480,392 474,384 486,384" fill="#94A3B8"/>
+    <line x1="480" y1="434" x2="480" y2="448" stroke="#94A3B8" stroke-width="2.5"/>
+    <polygon points="480,454 474,446 486,446" fill="#94A3B8"/>
+    <line x1="480" y1="574" x2="480" y2="588" stroke="#94A3B8" stroke-width="2.5"/>
+    <polygon points="480,594 474,586 486,586" fill="#94A3B8"/>
+  </g>
+
+  <g id="ai-rail">
+    <rect x="930" y="166" width="290" height="474" rx="14" fill="url(#railGradient)"/>
+    <rect x="930" y="166" width="290" height="6" rx="3" fill="#D97757"/>
+    <circle cx="974" cy="214" r="23" fill="#D97757" fill-opacity="0.18"/>
+    <use data-icon="robot" x="958" y="198" width="32" height="32" fill="#D97757"/>
+    <text x="1012" y="214" font-family="Microsoft YaHei, Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">AI 接入</text>
+    <text x="1012" y="239" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#CBD5E1">两条访问路径</text>
+
+    <g id="ai-proxy">
+      <rect x="954" y="270" width="242" height="128" rx="10" fill="#FFFFFF" fill-opacity="0.06" stroke="#4A90D9" stroke-width="1.5"/>
+      <use data-icon="cloud" x="972" y="286" width="30" height="30" fill="#4A90D9"/>
+      <text x="1012" y="307" font-family="Microsoft YaHei, Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">后端统一代理</text>
+      <text x="972" y="341" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#CBD5E1">Groq、智谱 AI、硅基流动</text>
+      <text x="972" y="366" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#CBD5E1">经 /api/ai/chat 统一转发</text>
+    </g>
+
+    <g id="ai-direct">
+      <rect x="954" y="418" width="242" height="128" rx="10" fill="#FFFFFF" fill-opacity="0.06" stroke="#D97757" stroke-width="1.5"/>
+      <use data-icon="code" x="972" y="434" width="30" height="30" fill="#D97757"/>
+      <text x="1012" y="455" font-family="Microsoft YaHei, Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">浏览器直连</text>
+      <text x="972" y="489" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#CBD5E1">Cohere、Hugging Face</text>
+      <text x="972" y="514" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#CBD5E1">API Key 与模型由本地保存</text>
+    </g>
+
+    <line x1="962" y1="566" x2="1188" y2="566" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+    <text x="1075" y="590" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#CBD5E1">配置按供应商分别保存在浏览器</text>
+    <text x="1075" y="616" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#CBD5E1">后端镜像采用 Docker 多阶段构建</text>
+  </g>
+
+  <g id="ai-connector">
+    <line x1="900" y1="413" x2="923" y2="413" stroke="#4A90D9" stroke-width="2.5"/>
+    <polygon points="930,413 921,408 921,418" fill="#4A90D9"/>
+  </g>
+
+  <g id="footer">
+    <line x1="60" y1="672" x2="1220" y2="672" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="60" y="696" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#94A3B8">CloudNote 项目汇报</text>
+    <text x="640" y="696" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="13" fill="#64748B">06 / 12</text>
+    <text x="1220" y="696" text-anchor="end" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#94A3B8">2026.12.14</text>
+  </g>
+</svg>

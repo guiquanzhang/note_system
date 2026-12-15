@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <g id="background">
+    <rect width="1280" height="720" fill="#FFFFFF"/>
+    <rect x="0" y="0" width="1280" height="6" fill="#D97757"/>
+  </g>
+
+  <g id="header">
+    <text x="60" y="50" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" font-weight="700" fill="#D97757" letter-spacing="2">PROBLEM AND RESPONSE 02</text>
+    <text x="60" y="105" font-family="Microsoft YaHei, Arial, sans-serif" font-size="34" font-weight="700" fill="#1A1A2E">从碎片记录走向可检索、可恢复的个人知识库</text>
+    <line x1="60" y1="132" x2="1220" y2="132" stroke="#E2E8F0" stroke-width="1.5"/>
+  </g>
+
+  <g id="problem-panel">
+    <rect x="60" y="172" width="500" height="430" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="60" y="172" width="6" height="430" rx="3" fill="#64748B"/>
+    <circle cx="104" cy="211" r="24" fill="#64748B" fill-opacity="0.12"/>
+    <use data-icon="lightbulb" x="90" y="197" width="28" height="28" fill="#64748B"/>
+    <text x="142" y="219" font-family="Microsoft YaHei, Arial, sans-serif" font-size="21" font-weight="700" fill="#1A1A2E">知识管理中的四个摩擦点</text>
+
+    <g id="pain-1">
+      <circle cx="103" cy="282" r="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="103" y="288" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="700" fill="#64748B">1</text>
+      <text x="138" y="280" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" fill="#1A1A2E">学习资料分散</text>
+      <text x="138" y="308" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#64748B">课程笔记、代码片段与技术记录缺少统一入口</text>
+    </g>
+    <line x1="88" y1="329" x2="532" y2="329" stroke="#E2E8F0" stroke-width="1"/>
+
+    <g id="pain-2">
+      <circle cx="103" cy="365" r="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="103" y="371" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="700" fill="#64748B">2</text>
+      <text x="138" y="363" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" fill="#1A1A2E">分类检索费时</text>
+      <text x="138" y="391" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#64748B">内容增多后，仅靠目录很难快速定位历史记录</text>
+    </g>
+    <line x1="88" y1="412" x2="532" y2="412" stroke="#E2E8F0" stroke-width="1"/>
+
+    <g id="pain-3">
+      <circle cx="103" cy="448" r="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="103" y="454" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="700" fill="#64748B">3</text>
+      <text x="138" y="446" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" fill="#1A1A2E">误删缺少回退</text>
+      <text x="138" y="474" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#64748B">直接物理删除会放大操作失误带来的损失</text>
+    </g>
+    <line x1="88" y1="495" x2="532" y2="495" stroke="#E2E8F0" stroke-width="1"/>
+
+    <g id="pain-4">
+      <circle cx="103" cy="531" r="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="103" y="537" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="700" fill="#64748B">4</text>
+      <text x="138" y="529" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" fill="#1A1A2E">技术疑问等待</text>
+      <text x="138" y="557" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#64748B">学习过程中遇到问题，需要随问随答的辅助入口</text>
+    </g>
+  </g>
+
+  <g id="response-panel">
+    <rect x="720" y="172" width="500" height="430" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="720" y="172" width="6" height="430" rx="3" fill="#D97757"/>
+    <circle cx="764" cy="211" r="24" fill="#D97757" fill-opacity="0.12"/>
+    <use data-icon="circle-checkmark" x="750" y="197" width="28" height="28" fill="#D97757"/>
+    <text x="802" y="219" font-family="Microsoft YaHei, Arial, sans-serif" font-size="21" font-weight="700" fill="#1A1A2E">CloudNote 的对应设计</text>
+
+    <g id="response-1">
+      <text x="756" y="280" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" fill="#D97757">富文本笔记</text>
+      <text x="756" y="308" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#1A1A2E">Quill 编辑器统一沉淀标题、正文与图片</text>
+    </g>
+    <line x1="748" y1="329" x2="1192" y2="329" stroke="#E2E8F0" stroke-width="1"/>
+
+    <g id="response-2">
+      <text x="756" y="363" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" fill="#4A90D9">分类与标签</text>
+      <text x="756" y="391" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#1A1A2E">双维度整理内容，并支持标题与正文关键词搜索</text>
+    </g>
+    <line x1="748" y1="412" x2="1192" y2="412" stroke="#E2E8F0" stroke-width="1"/>
+
+    <g id="response-3">
+      <text x="756" y="446" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" fill="#10B981">软删除回收站</text>
+      <text x="756" y="474" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#1A1A2E">回收站保留误删记录，支持恢复、永久删除与清空</text>
+    </g>
+    <line x1="748" y1="495" x2="1192" y2="495" stroke="#E2E8F0" stroke-width="1"/>
+
+    <g id="response-4">
+      <text x="756" y="529" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" fill="#D97757">AI 学习助手</text>
+      <text x="756" y="557" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#1A1A2E">多供应商模型配置，面向编程与技术问题即时问答</text>
+    </g>
+  </g>
+
+  <g id="mapping-arrows">
+    <g id="arrow-1">
+      <line x1="578" y1="282" x2="692" y2="282" stroke="#D97757" stroke-width="2.5"/>
+      <polygon points="704,282 690,274 690,290" fill="#D97757"/>
+    </g>
+    <g id="arrow-2">
+      <line x1="578" y1="365" x2="692" y2="365" stroke="#4A90D9" stroke-width="2.5"/>
+      <polygon points="704,365 690,357 690,373" fill="#4A90D9"/>
+    </g>
+    <g id="arrow-3">
+      <line x1="578" y1="448" x2="692" y2="448" stroke="#10B981" stroke-width="2.5"/>
+      <polygon points="704,448 690,440 690,456" fill="#10B981"/>
+    </g>
+    <g id="arrow-4">
+      <line x1="578" y1="531" x2="692" y2="531" stroke="#D97757" stroke-width="2.5"/>
+      <polygon points="704,531 690,523 690,539" fill="#D97757"/>
+    </g>
+  </g>
+
+  <g id="positioning-strip">
+    <rect x="60" y="620" width="1160" height="38" rx="9" fill="#D97757" fill-opacity="0.10"/>
+    <text x="84" y="646" font-family="Microsoft YaHei, Arial, sans-serif" font-size="18" font-weight="600" fill="#1A1A2E">项目定位：面向个人学习与技术记录场景，保持轻量、清晰、可自主管理</text>
+  </g>
+
+  <g id="footer">
+    <line x1="60" y1="672" x2="1220" y2="672" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="60" y="696" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#94A3B8">CloudNote 项目汇报</text>
+    <text x="640" y="696" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="13" fill="#64748B">03 / 12</text>
+    <text x="1220" y="696" text-anchor="end" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#94A3B8">2026.12.14</text>
+  </g>
+</svg>

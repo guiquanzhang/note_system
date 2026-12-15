@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A1A2E" />
+      <stop offset="50%" stop-color="#16213E" />
+      <stop offset="100%" stop-color="#0F0F1A" />
+    </linearGradient>
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D97757" />
+      <stop offset="100%" stop-color="#E8956F" />
+    </linearGradient>
+    <radialGradient id="glowOrange" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D97757" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#D97757" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4A90D9" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#4A90D9" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <g id="background">
+    <rect width="1280" height="720" fill="url(#bgGradient)" />
+    <g stroke="#FFFFFF" stroke-opacity="0.025" stroke-width="1">
+      <line x1="0" y1="180" x2="1280" y2="180" />
+      <line x1="0" y1="360" x2="1280" y2="360" />
+      <line x1="0" y1="540" x2="1280" y2="540" />
+      <line x1="320" y1="0" x2="320" y2="720" />
+      <line x1="640" y1="0" x2="640" y2="720" />
+      <line x1="960" y1="0" x2="960" y2="720" />
+    </g>
+    <ellipse cx="280" cy="200" rx="300" ry="210" fill="url(#glowBlue)" />
+    <ellipse cx="990" cy="500" rx="320" ry="220" fill="url(#glowOrange)" />
+  </g>
+
+  <g id="network-decoration">
+    <g fill="none" stroke="#4A90D9" stroke-opacity="0.30" stroke-width="1.5">
+      <path d="M116,172 C214,108 322,144 384,216" />
+      <path d="M384,216 C434,270 478,254 520,202" />
+      <path d="M930,420 C1024,366 1108,376 1176,436" />
+      <path d="M1176,436 C1134,520 1046,548 960,510" />
+    </g>
+    <g fill="#4A90D9" fill-opacity="0.62">
+      <circle cx="116" cy="172" r="5" />
+      <circle cx="384" cy="216" r="7" />
+      <circle cx="520" cy="202" r="4" />
+      <circle cx="930" cy="420" r="6" />
+      <circle cx="1176" cy="436" r="8" />
+      <circle cx="960" cy="510" r="5" />
+    </g>
+    <g fill="#D97757" fill-opacity="0.78">
+      <circle cx="1092" cy="134" r="7" />
+      <circle cx="1010" cy="92" r="4" />
+      <circle cx="168" cy="500" r="6" />
+      <circle cx="252" cy="548" r="4" />
+    </g>
+  </g>
+
+  <g id="closing-title">
+    <text x="640" y="238" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="700" fill="#D97757" letter-spacing="3">THANK YOU</text>
+    <text x="640" y="314" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="50" font-weight="700" fill="#FFFFFF">谢谢聆听，欢迎批评指正</text>
+    <path fill="url(#accentGradient)" d="M541.50,352 H738.50 A1.50,1.50 0 0 1 740,353.50 V353.50 A1.50,1.50 0 0 1 738.50,355 H541.50 A1.50,1.50 0 0 1 540,353.50 V353.50 A1.50,1.50 0 0 1 541.50,352 Z" />
+    <text x="640" y="410" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="22" fill="#FFFFFF" fill-opacity="0.78">CloudNote 面向个人学习与技术记录的知识工作台</text>
+  </g>
+
+  <g id="contact-card">
+    <path fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1" d="M434,458 H846 A14,14 0 0 1 860,472 V556 A14,14 0 0 1 846,570 H434 A14,14 0 0 1 420,556 V472 A14,14 0 0 1 434,458 Z" />
+    <text x="640" y="503" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">张桂泉　学号 23002953</text>
+    <text x="640" y="537" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" fill="#CBD5E1">毕业设计项目汇报　2026.12.14</text>
+  </g>
+
+  <g id="closing-footer">
+    <rect x="60" y="642" width="1160" height="1" fill="#FFFFFF" fill-opacity="0.12" />
+    <text x="60" y="680" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#94A3B8">Spring Boot 2.7.18　Vue 3.4.21　MySQL 8</text>
+    <text x="1220" y="680" text-anchor="end" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#94A3B8">CloudNote</text>
+  </g>
+</svg>

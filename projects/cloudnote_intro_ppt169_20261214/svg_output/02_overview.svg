@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="10"/>
+      <feOffset dx="0" dy="5" result="offsetBlur"/>
+      <feFlood flood-color="#1A1A2E" flood-opacity="0.10" result="shadowColor"/>
+      <feComposite in="shadowColor" in2="offsetBlur" operator="in" result="shadow"/>
+      <feMerge>
+        <feMergeNode in="shadow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="cardGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+  </defs>
+
+  <g id="background">
+    <rect width="1280" height="720" fill="#FFFFFF"/>
+    <rect x="0" y="0" width="1280" height="6" fill="#D97757"/>
+  </g>
+
+  <g id="header">
+    <text x="60" y="50" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" font-weight="700" fill="#D97757" letter-spacing="2">PROJECT OVERVIEW 01</text>
+    <text x="60" y="105" font-family="Microsoft YaHei, Arial, sans-serif" font-size="34" font-weight="700" fill="#1A1A2E">CloudNote 已形成个人知识管理的完整闭环</text>
+    <line x1="60" y1="132" x2="1220" y2="132" stroke="#E2E8F0" stroke-width="1.5"/>
+  </g>
+
+  <g id="kpi-endpoints">
+    <rect x="60" y="168" width="560" height="184" rx="12" fill="url(#cardGradient)" stroke="#E2E8F0" stroke-width="1" filter="url(#cardShadow)"/>
+    <rect x="60" y="168" width="560" height="6" rx="3" fill="#D97757"/>
+    <circle cx="112" cy="218" r="26" fill="#D97757" fill-opacity="0.12"/>
+    <use data-icon="file" x="97" y="203" width="30" height="30" fill="#D97757"/>
+    <text x="154" y="214" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" fill="#1A1A2E">接口与控制器</text>
+    <text x="154" y="240" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">7 个控制器承载 7 类业务入口</text>
+    <text x="96" y="314" font-family="Microsoft YaHei, Arial, sans-serif" font-size="54" font-weight="700" fill="#1A1A2E">28</text>
+    <text x="182" y="310" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="600" fill="#64748B">个 HTTP 接口</text>
+  </g>
+
+  <g id="kpi-ai-providers">
+    <rect x="660" y="168" width="560" height="184" rx="12" fill="url(#cardGradient)" stroke="#E2E8F0" stroke-width="1" filter="url(#cardShadow)"/>
+    <rect x="660" y="168" width="560" height="6" rx="3" fill="#4A90D9"/>
+    <circle cx="712" cy="218" r="26" fill="#4A90D9" fill-opacity="0.12"/>
+    <use data-icon="robot" x="697" y="203" width="30" height="30" fill="#4A90D9"/>
+    <text x="754" y="214" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" fill="#1A1A2E">AI 学习助手</text>
+    <text x="754" y="240" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">3 家后端代理，2 家浏览器直连</text>
+    <text x="696" y="314" font-family="Microsoft YaHei, Arial, sans-serif" font-size="54" font-weight="700" fill="#1A1A2E">5</text>
+    <text x="744" y="310" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="600" fill="#64748B">家供应商入口</text>
+  </g>
+
+  <g id="kpi-themes">
+    <rect x="60" y="380" width="560" height="184" rx="12" fill="url(#cardGradient)" stroke="#E2E8F0" stroke-width="1" filter="url(#cardShadow)"/>
+    <rect x="60" y="380" width="560" height="6" rx="3" fill="#10B981"/>
+    <circle cx="112" cy="430" r="26" fill="#10B981" fill-opacity="0.12"/>
+    <use data-icon="sliders" x="97" y="415" width="30" height="30" fill="#10B981"/>
+    <text x="154" y="426" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" fill="#1A1A2E">界面主题与适配</text>
+    <text x="154" y="452" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">桌面侧栏与移动端抽屉导航</text>
+    <text x="96" y="526" font-family="Microsoft YaHei, Arial, sans-serif" font-size="54" font-weight="700" fill="#1A1A2E">3</text>
+    <text x="144" y="522" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="600" fill="#64748B">种界面主题</text>
+  </g>
+
+  <g id="kpi-source-files">
+    <rect x="660" y="380" width="560" height="184" rx="12" fill="url(#cardGradient)" stroke="#E2E8F0" stroke-width="1" filter="url(#cardShadow)"/>
+    <rect x="660" y="380" width="560" height="6" rx="3" fill="#D97757"/>
+    <circle cx="712" cy="430" r="26" fill="#D97757" fill-opacity="0.12"/>
+    <use data-icon="code" x="697" y="415" width="30" height="30" fill="#D97757"/>
+    <text x="754" y="426" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" fill="#1A1A2E">生产源码规模</text>
+    <text x="754" y="452" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">约 7,310 行，覆盖前后端核心实现</text>
+    <text x="696" y="526" font-family="Microsoft YaHei, Arial, sans-serif" font-size="54" font-weight="700" fill="#1A1A2E">84</text>
+    <text x="784" y="522" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="600" fill="#64748B">个生产源码文件</text>
+  </g>
+
+  <g id="summary-band">
+    <rect x="60" y="594" width="1160" height="50" rx="10" fill="#1A1A2E"/>
+    <rect x="60" y="594" width="6" height="50" rx="3" fill="#D97757"/>
+    <text x="88" y="626" font-family="Microsoft YaHei, Arial, sans-serif" font-size="18" font-weight="600" fill="#FFFFFF">核心链路：注册登录、富文本记录、分类标签、回收站、笔记分析、AI 学习问答</text>
+  </g>
+
+  <g id="footer">
+    <line x1="60" y1="672" x2="1220" y2="672" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="60" y="696" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#94A3B8">CloudNote 项目汇报</text>
+    <text x="640" y="696" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="13" fill="#64748B">02 / 12</text>
+    <text x="1220" y="696" text-anchor="end" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#94A3B8">2026.12.14</text>
+  </g>
+</svg>

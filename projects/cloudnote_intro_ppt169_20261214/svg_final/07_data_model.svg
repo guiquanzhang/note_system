@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <g id="background">
+    <rect width="1280" height="720" fill="#FFFFFF" />
+    <rect x="0" y="0" width="1280" height="6" fill="#D97757" />
+  </g>
+
+  <g id="header">
+    <text x="60" y="50" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" font-weight="700" fill="#D97757" letter-spacing="2">DATA MODEL 06</text>
+    <text x="60" y="105" font-family="Microsoft YaHei, Arial, sans-serif" font-size="34" font-weight="700" fill="#1A1A2E">用户 ID 是所有业务数据的隔离边界</text>
+    <line x1="60" y1="132" x2="1220" y2="132" stroke="#E2E8F0" stroke-width="1.5" />
+  </g>
+
+  <g id="relationships">
+    <line x1="290" y1="292" x2="400" y2="292" stroke="#94A3B8" stroke-width="2" />
+    <polyline points="290,410 340,410 340,540 400,540" fill="none" stroke="#94A3B8" stroke-width="2" />
+    <polyline points="175,236 175,150 1060,150 1060,166" fill="none" stroke="#94A3B8" stroke-width="2" />
+    <line x1="570" y1="416" x2="570" y2="476" stroke="#94A3B8" stroke-width="2" />
+    <polyline points="740,304 820,304 820,438 900,438" fill="none" stroke="#94A3B8" stroke-width="2" />
+    <line x1="1060" y1="322" x2="1060" y2="378" stroke="#94A3B8" stroke-width="2" />
+
+    <path fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" d="M329,278 H361 A7,7 0 0 1 368,285 V297 A7,7 0 0 1 361,304 H329 A7,7 0 0 1 322,297 V285 A7,7 0 0 1 329,278 Z" />
+    <text x="345" y="296" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" font-weight="700" fill="#D97757">1 : N</text>
+    <path fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" d="M325,500 H355 A7,7 0 0 1 362,507 V517 A7,7 0 0 1 355,524 H325 A7,7 0 0 1 318,517 V507 A7,7 0 0 1 325,500 Z" />
+    <text x="340" y="517" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" font-weight="700" fill="#D97757">1 : N</text>
+    <path fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" d="M623,138 H657 A7,7 0 0 1 664,145 V155 A7,7 0 0 1 657,162 H623 A7,7 0 0 1 616,155 V145 A7,7 0 0 1 623,138 Z" />
+    <text x="640" y="155" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" font-weight="700" fill="#D97757">1 : N</text>
+    <path fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" d="M553,434 H587 A7,7 0 0 1 594,441 V451 A7,7 0 0 1 587,458 H553 A7,7 0 0 1 546,451 V441 A7,7 0 0 1 553,434 Z" />
+    <text x="570" y="451" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" font-weight="700" fill="#4A90D9">N : 1</text>
+    <path fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" d="M805,340 H835 A7,7 0 0 1 842,347 V357 A7,7 0 0 1 835,364 H805 A7,7 0 0 1 798,357 V347 A7,7 0 0 1 805,340 Z" />
+    <text x="820" y="357" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" font-weight="700" fill="#10B981">N : M</text>
+    <path fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" d="M1083,338 H1113 A7,7 0 0 1 1120,345 V355 A7,7 0 0 1 1113,362 H1083 A7,7 0 0 1 1076,355 V345 A7,7 0 0 1 1083,338 Z" />
+    <text x="1098" y="355" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" font-weight="700" fill="#4A90D9">1 : N</text>
+  </g>
+
+  <g id="user-entity">
+    <path fill="#1A1A2E" d="M74,236 H276 A14,14 0 0 1 290,250 V452 A14,14 0 0 1 276,466 H74 A14,14 0 0 1 60,452 V250 A14,14 0 0 1 74,236 Z" />
+    <path fill="#D97757" d="M63,236 H287 A3,3 0 0 1 290,239 V239 A3,3 0 0 1 287,242 H63 A3,3 0 0 1 60,239 V239 A3,3 0 0 1 63,236 Z" />
+    <circle cx="94" cy="278" r="22" fill="#D97757" fill-opacity="0.18" />
+    
+  <g transform="translate(80.0, 264.0) scale(1.75)" fill="#D97757">
+    <path d="M8 7C9.65685 7 11 5.65685 11 4C11 2.34315 9.65685 1 8 1C6.34315 1 5 2.34315 5 4C5 5.65685 6.34315 7 8 7Z" />
+    <path d="M14 12C14 10.3431 12.6569 9 11 9H5C3.34315 9 2 10.3431 2 12V15H14V12Z" />
+  </g>
+    <text x="130" y="285" font-family="Microsoft YaHei, Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">user 用户</text>
+    <text x="86" y="329" font-family="Consolas, Microsoft YaHei, monospace" font-size="15" font-weight="700" fill="#D97757">user_id  PK</text>
+    <text x="86" y="359" font-family="Consolas, Microsoft YaHei, monospace" font-size="15" fill="#FFFFFF">username  唯一</text>
+    <text x="86" y="389" font-family="Consolas, Microsoft YaHei, monospace" font-size="15" fill="#FFFFFF">password  BCrypt</text>
+    <text x="86" y="419" font-family="Consolas, Microsoft YaHei, monospace" font-size="15" fill="#FFFFFF">email / avatar</text>
+    <text x="86" y="448" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#94A3B8">个人账户与身份主体</text>
+  </g>
+
+  <g id="note-entity">
+    <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" d="M412,166 H728 A12,12 0 0 1 740,178 V404 A12,12 0 0 1 728,416 H412 A12,12 0 0 1 400,404 V178 A12,12 0 0 1 412,166 Z" />
+    <path fill="#D97757" d="M403,166 H737 A3,3 0 0 1 740,169 V169 A3,3 0 0 1 737,172 H403 A3,3 0 0 1 400,169 V169 A3,3 0 0 1 403,166 Z" />
+    
+  <g transform="translate(426.0, 186.0) scale(1.75)" fill="#D97757">
+    <path d="M7 0H2V16H14V7H7V0Z" />
+    <path d="M9 0V5H14L9 0Z" />
+  </g>
+    <text x="466" y="208" font-family="Microsoft YaHei, Arial, sans-serif" font-size="22" font-weight="700" fill="#1A1A2E">note 笔记</text>
+    <text x="426" y="246" font-family="Consolas, Microsoft YaHei, monospace" font-size="15" font-weight="700" fill="#D97757">note_id  PK</text>
+    <text x="426" y="274" font-family="Consolas, Microsoft YaHei, monospace" font-size="15" fill="#1A1A2E">title / content</text>
+    <text x="426" y="302" font-family="Consolas, Microsoft YaHei, monospace" font-size="15" fill="#1A1A2E">user_id  FK</text>
+    <text x="426" y="330" font-family="Consolas, Microsoft YaHei, monospace" font-size="15" fill="#1A1A2E">category_id  FK</text>
+    <path fill="#D97757" fill-opacity="0.10" d="M424,350 H716 A8,8 0 0 1 724,358 V390 A8,8 0 0 1 716,398 H424 A8,8 0 0 1 416,390 V358 A8,8 0 0 1 424,350 Z" />
+    <text x="426" y="371" font-family="Consolas, Microsoft YaHei, monospace" font-size="15" font-weight="700" fill="#D97757">deleted</text>
+    <text x="518" y="371" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#64748B">逻辑删除标记</text>
+    <text x="426" y="392" font-family="Consolas, Microsoft YaHei, monospace" font-size="15" font-weight="700" fill="#D97757">deleted_at</text>
+    <text x="518" y="392" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#64748B">记录进入回收站的时间</text>
+  </g>
+
+  <g id="category-entity">
+    <path fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" d="M412,476 H688 A12,12 0 0 1 700,488 V596 A12,12 0 0 1 688,608 H412 A12,12 0 0 1 400,596 V488 A12,12 0 0 1 412,476 Z" />
+    <path fill="#10B981" d="M403,476 H697 A3,3 0 0 1 700,479 V479 A3,3 0 0 1 697,482 H403 A3,3 0 0 1 400,479 V479 A3,3 0 0 1 403,476 Z" />
+    
+  <g transform="translate(424.0, 494.0) scale(1.625)" fill="#10B981">
+    <path d="M0 1H6L9 4H16V14H0V1Z" />
+  </g>
+    <text x="460" y="515" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" fill="#1A1A2E">category 分类</text>
+    <text x="424" y="545" font-family="Consolas, Microsoft YaHei, monospace" font-size="15" fill="#1A1A2E">category_id  PK</text>
+    <text x="424" y="570" font-family="Consolas, Microsoft YaHei, monospace" font-size="15" fill="#1A1A2E">name</text>
+    <text x="424" y="595" font-family="Consolas, Microsoft YaHei, monospace" font-size="15" fill="#1A1A2E">user_id  FK</text>
+  </g>
+
+  <g id="tag-entity">
+    <path fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" d="M912,166 H1208 A12,12 0 0 1 1220,178 V310 A12,12 0 0 1 1208,322 H912 A12,12 0 0 1 900,310 V178 A12,12 0 0 1 912,166 Z" />
+    <path fill="#4A90D9" d="M903,166 H1217 A3,3 0 0 1 1220,169 V169 A3,3 0 0 1 1217,172 H903 A3,3 0 0 1 900,169 V169 A3,3 0 0 1 903,166 Z" />
+    
+  <g transform="translate(924.0, 186.0) scale(1.625)" fill="#4A90D9">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M16 8L8 0H0V8L8 16L16 8ZM4.5 6C5.32843 6 6 5.32843 6 4.5C6 3.67157 5.32843 3 4.5 3C3.67157 3 3 3.67157 3 4.5C3 5.32843 3.67157 6 4.5 6Z" />
+  </g>
+    <text x="960" y="207" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" fill="#1A1A2E">tag 标签</text>
+    <text x="926" y="242" font-family="Consolas, Microsoft YaHei, monospace" font-size="15" fill="#1A1A2E">tag_id  PK</text>
+    <text x="926" y="268" font-family="Consolas, Microsoft YaHei, monospace" font-size="15" fill="#1A1A2E">name / color</text>
+    <text x="926" y="294" font-family="Consolas, Microsoft YaHei, monospace" font-size="15" fill="#1A1A2E">user_id  FK</text>
+  </g>
+
+  <g id="note-tag-entity">
+    <path fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" d="M912,378 H1208 A12,12 0 0 1 1220,390 V492 A12,12 0 0 1 1208,504 H912 A12,12 0 0 1 900,492 V390 A12,12 0 0 1 912,378 Z" />
+    <path fill="#10B981" d="M903,378 H1217 A3,3 0 0 1 1220,381 V381 A3,3 0 0 1 1217,384 H903 A3,3 0 0 1 900,381 V381 A3,3 0 0 1 903,378 Z" />
+    
+  <g transform="translate(924.0, 397.0) scale(1.625)" fill="#10B981">
+    <path d="M13.1371 6.91018C13.4184 6.7695 13.7123 6.59981 14 6.40001V8C14 9.65685 11.3137 11 8 11C4.68629 11 2 9.65685 2 8V6.40001C2.28772 6.59981 2.58158 6.7695 2.86293 6.91018C4.28096 7.61919 6.09998 8 8 8C9.90002 8 11.719 7.61919 13.1371 6.91018Z" />
+    <path d="M2 11.4V13C2 14.6569 4.68629 16 8 16C11.3137 16 14 14.6569 14 13V11.4C13.7123 11.5998 13.4184 11.7695 13.1371 11.9102C11.719 12.6192 9.90002 13 8 13C6.09998 13 4.28096 12.6192 2.86293 11.9102C2.58158 11.7695 2.28772 11.5998 2 11.4Z" />
+    <path d="M8 0C11.3137 0 14 1.34315 14 3C14 4.65685 11.3137 6 8 6C4.68629 6 2 4.65685 2 3C2 1.34315 4.68629 0 8 0Z" />
+  </g>
+    <text x="960" y="418" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="700" fill="#1A1A2E">note_tag 关联表</text>
+    <text x="926" y="449" font-family="Consolas, Microsoft YaHei, monospace" font-size="15" fill="#1A1A2E">id  PK</text>
+    <text x="926" y="474" font-family="Consolas, Microsoft YaHei, monospace" font-size="15" fill="#1A1A2E">note_id  FK　　tag_id  FK</text>
+  </g>
+
+  <g id="reserved-comment-entity">
+    <path fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6,4" d="M912,532 H1208 A12,12 0 0 1 1220,544 V614 A12,12 0 0 1 1208,626 H912 A12,12 0 0 1 900,614 V544 A12,12 0 0 1 912,532 Z" />
+    
+  <g transform="translate(922.0, 550.0) scale(1.5)" fill="#64748B">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M16 15H0V12L7 0H9L16 12V15ZM7 4H9V9H7V4ZM7 11H9V13H7V11Z" />
+  </g>
+    <text x="958" y="569" font-family="Microsoft YaHei, Arial, sans-serif" font-size="18" font-weight="700" fill="#64748B">note_comment 预留结构</text>
+    <text x="926" y="592" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#64748B">表、实体与 Mapper 已存在</text>
+    <text x="926" y="612" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#64748B">无 Controller 与 Service，未计入已完成能力</text>
+  </g>
+
+  <g id="ownership-note">
+    
+  <g transform="translate(84.0, 632.0) scale(1.5)" fill="#10B981">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M8 16L4.35009 13.3929C2.24773 11.8912 1 9.46667 1 6.88306V3L8 0L15 3V6.88306C15 9.46667 13.7523 11.8912 11.6499 13.3929L8 16ZM12.2071 5.70711L10.7929 4.29289L7 8.08579L5.20711 6.29289L3.79289 7.70711L7 10.9142L12.2071 5.70711Z" />
+  </g>
+    <text x="120" y="650" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" font-weight="600" fill="#1A1A2E">业务查询携带当前 user_id，读取、更新、删除均校验所有权</text>
+  </g>
+
+  <g id="footer">
+    <line x1="60" y1="672" x2="1220" y2="672" stroke="#E2E8F0" stroke-width="1" />
+    <text x="60" y="696" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#94A3B8">CloudNote 项目汇报</text>
+    <text x="640" y="696" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="13" fill="#64748B">07 / 12</text>
+    <text x="1220" y="696" text-anchor="end" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#94A3B8">2026.12.14</text>
+  </g>
+</svg>

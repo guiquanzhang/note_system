@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <g id="background">
+    <rect width="1280" height="720" fill="#FFFFFF" />
+    <rect x="0" y="0" width="1280" height="6" fill="#D97757" />
+  </g>
+
+  <g id="header">
+    <text x="60" y="50" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" font-weight="700" fill="#D97757" letter-spacing="2">ANALYTICS AND AI 09</text>
+    <text x="60" y="105" font-family="Microsoft YaHei, Arial, sans-serif" font-size="34" font-weight="700" fill="#1A1A2E">分析与 AI 分别补齐回顾与答疑能力</text>
+    <line x1="60" y1="132" x2="1220" y2="132" stroke="#E2E8F0" stroke-width="1.5" />
+  </g>
+
+  <g id="analytics-panel">
+    <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" d="M74,174 H606 A14,14 0 0 1 620,188 V614 A14,14 0 0 1 606,628 H74 A14,14 0 0 1 60,614 V188 A14,14 0 0 1 74,174 Z" />
+    <path fill="#D97757" d="M63,174 H617 A3,3 0 0 1 620,177 V177 A3,3 0 0 1 617,180 H63 A3,3 0 0 1 60,177 V177 A3,3 0 0 1 63,174 Z" />
+    <circle cx="106" cy="218" r="26" fill="#D97757" fill-opacity="0.12" />
+    
+  <g transform="translate(90.0, 202.0) scale(2.0)" fill="#D97757">
+    <path d="M16 1H12V15H16V1Z" />
+    <path d="M6 5H10V15H6V5Z" />
+    <path d="M0 9H4V15H0V9Z" />
+  </g>
+    <text x="148" y="213" font-family="Microsoft YaHei, Arial, sans-serif" font-size="24" font-weight="700" fill="#1A1A2E">笔记分析</text>
+    <text x="148" y="240" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">只统计当前账户，不读取正文内容</text>
+    <line x1="84" y1="261" x2="596" y2="261" stroke="#E2E8F0" stroke-width="1" />
+
+    <g id="metric-current">
+      <path fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" d="M94,280 H226 A10,10 0 0 1 236,290 V346 A10,10 0 0 1 226,356 H94 A10,10 0 0 1 84,346 V290 A10,10 0 0 1 94,280 Z" />
+      <text x="160" y="312" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" font-weight="700" fill="#1A1A2E">当前笔记</text>
+      <text x="160" y="336" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#64748B">仍在活跃列表</text>
+    </g>
+    <g id="metric-trash">
+      <path fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" d="M258,280 H390 A10,10 0 0 1 400,290 V346 A10,10 0 0 1 390,356 H258 A10,10 0 0 1 248,346 V290 A10,10 0 0 1 258,280 Z" />
+      <text x="324" y="312" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" font-weight="700" fill="#1A1A2E">回收站</text>
+      <text x="324" y="336" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#64748B">可恢复的记录</text>
+    </g>
+    <g id="metric-week">
+      <path fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" d="M422,280 H554 A10,10 0 0 1 564,290 V346 A10,10 0 0 1 554,356 H422 A10,10 0 0 1 412,346 V290 A10,10 0 0 1 422,280 Z" />
+      <text x="488" y="312" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" font-weight="700" fill="#1A1A2E">近 7 日新增</text>
+      <text x="488" y="336" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#64748B">按创建时间计算</text>
+    </g>
+
+    <text x="84" y="398" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" font-weight="700" fill="#1A1A2E">统计内容与实现</text>
+
+    <g id="analytics-row-trend">
+      <circle cx="98" cy="430" r="15" fill="#D97757" fill-opacity="0.10" />
+      
+  <g transform="translate(88.0, 420.0) scale(1.25)" fill="#D97757">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M8 16C12.4183 16 16 12.4183 16 8C16 3.58172 12.4183 0 8 0C3.58172 0 0 3.58172 0 8C0 12.4183 3.58172 16 8 16ZM7 3V8.41421L10.2929 11.7071L11.7071 10.2929L9 7.58579V3H7Z" />
+  </g>
+      <text x="126" y="436" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" fill="#1A1A2E">近 7 日创建趋势，零记录日期补零</text>
+    </g>
+    <g id="analytics-row-category">
+      <circle cx="98" cy="472" r="15" fill="#10B981" fill-opacity="0.10" />
+      
+  <g transform="translate(88.0, 462.0) scale(1.25)" fill="#10B981">
+    <path d="M0 1H6L9 4H16V14H0V1Z" />
+  </g>
+      <text x="126" y="478" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" fill="#1A1A2E">按分类聚合活跃笔记并排序</text>
+    </g>
+    <g id="analytics-row-query">
+      <circle cx="98" cy="514" r="15" fill="#4A90D9" fill-opacity="0.10" />
+      
+  <g transform="translate(88.0, 504.0) scale(1.25)" fill="#4A90D9">
+    <path d="M13.1371 6.91018C13.4184 6.7695 13.7123 6.59981 14 6.40001V8C14 9.65685 11.3137 11 8 11C4.68629 11 2 9.65685 2 8V6.40001C2.28772 6.59981 2.58158 6.7695 2.86293 6.91018C4.28096 7.61919 6.09998 8 8 8C9.90002 8 11.719 7.61919 13.1371 6.91018Z" />
+    <path d="M2 11.4V13C2 14.6569 4.68629 16 8 16C11.3137 16 14 14.6569 14 13V11.4C13.7123 11.5998 13.4184 11.7695 13.1371 11.9102C11.719 12.6192 9.90002 13 8 13C6.09998 13 4.28096 12.6192 2.86293 11.9102C2.58158 11.7695 2.28772 11.5998 2 11.4Z" />
+    <path d="M8 0C11.3137 0 14 1.34315 14 3C14 4.65685 11.3137 6 8 6C4.68629 6 2 4.65685 2 3C2 1.34315 4.68629 0 8 0Z" />
+  </g>
+      <text x="126" y="520" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" fill="#1A1A2E">JdbcTemplate 执行只读聚合查询</text>
+    </g>
+    <g id="analytics-row-visual">
+      <circle cx="98" cy="556" r="15" fill="#D97757" fill-opacity="0.10" />
+      
+  <g transform="translate(88.0, 546.0) scale(1.25)" fill="#D97757">
+    <path d="M8.01005 0.858582L6.01005 14.8586L7.98995 15.1414L9.98995 1.14142L8.01005 0.858582Z" />
+    <path d="M12.5 11.5L11.0858 10.0858L13.1716 8L11.0858 5.91422L12.5 4.5L16 8L12.5 11.5Z" />
+    <path d="M2.82843 8L4.91421 10.0858L3.5 11.5L0 8L3.5 4.5L4.91421 5.91422L2.82843 8Z" />
+  </g>
+      <text x="126" y="562" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" fill="#1A1A2E">前端使用原生 CSS 条形图呈现</text>
+    </g>
+
+    <text x="84" y="603" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#64748B">统计范围：当前账户。回收站记录不计入趋势与分类。</text>
+  </g>
+
+  <g id="ai-panel">
+    <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" d="M674,174 H1206 A14,14 0 0 1 1220,188 V614 A14,14 0 0 1 1206,628 H674 A14,14 0 0 1 660,614 V188 A14,14 0 0 1 674,174 Z" />
+    <path fill="#4A90D9" d="M663,174 H1217 A3,3 0 0 1 1220,177 V177 A3,3 0 0 1 1217,180 H663 A3,3 0 0 1 660,177 V177 A3,3 0 0 1 663,174 Z" />
+    <circle cx="706" cy="218" r="26" fill="#4A90D9" fill-opacity="0.12" />
+    
+  <g transform="translate(690.0, 202.0) scale(2.0)" fill="#4A90D9">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M9 0V2H13L16 8.5L13 15H3L0 8.5L3 2H7V0H9ZM4.59794 11.7384L8 12.2618L11.4021 11.7384L11.0979 9.76163L8 10.2382L4.90206 9.76163L4.59794 11.7384ZM7 6.75C7 7.44036 6.44036 8 5.75 8C5.05964 8 4.5 7.44036 4.5 6.75C4.5 6.05964 5.05964 5.5 5.75 5.5C6.44036 5.5 7 6.05964 7 6.75ZM10.25 8C10.9404 8 11.5 7.44036 11.5 6.75C11.5 6.05964 10.9404 5.5 10.25 5.5C9.55964 5.5 9 6.05964 9 6.75C9 7.44036 9.55964 8 10.25 8Z" />
+  </g>
+    <text x="748" y="213" font-family="Microsoft YaHei, Arial, sans-serif" font-size="24" font-weight="700" fill="#1A1A2E">AI 学习助手</text>
+    <text x="748" y="240" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">面向编程与技术问题的多供应商问答</text>
+    <line x1="684" y1="261" x2="1196" y2="261" stroke="#E2E8F0" stroke-width="1" />
+
+    <g id="ai-mode-proxy">
+      <path fill="#4A90D9" fill-opacity="0.09" stroke="#4A90D9" stroke-width="1" d="M694,280 H922 A10,10 0 0 1 932,290 V342 A10,10 0 0 1 922,352 H694 A10,10 0 0 1 684,342 V290 A10,10 0 0 1 694,280 Z" />
+      <text x="704" y="310" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" font-weight="700" fill="#4A90D9">后端代理 3 家</text>
+      <text x="704" y="334" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#1A1A2E">Groq、智谱 AI、硅基流动</text>
+    </g>
+    <g id="ai-mode-direct">
+      <path fill="#D97757" fill-opacity="0.09" stroke="#D97757" stroke-width="1" d="M958,280 H1186 A10,10 0 0 1 1196,290 V342 A10,10 0 0 1 1186,352 H958 A10,10 0 0 1 948,342 V290 A10,10 0 0 1 958,280 Z" />
+      <text x="968" y="310" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" font-weight="700" fill="#D97757">浏览器直连 2 家</text>
+      <text x="968" y="334" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#1A1A2E">Cohere、Hugging Face</text>
+    </g>
+
+    <g id="ai-row-context">
+      <circle cx="698" cy="394" r="15" fill="#D97757" fill-opacity="0.10" />
+      
+  <g transform="translate(688.0, 384.0) scale(1.25)" fill="#D97757">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M8 16C12.4183 16 16 12.4183 16 8C16 3.58172 12.4183 0 8 0C3.58172 0 0 3.58172 0 8C0 12.4183 3.58172 16 8 16ZM7 3V8.41421L10.2929 11.7071L11.7071 10.2929L9 7.58579V3H7Z" />
+  </g>
+      <text x="726" y="400" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" fill="#1A1A2E">保留最近 6 条历史消息作为上下文</text>
+    </g>
+    <g id="ai-row-markdown">
+      <circle cx="698" cy="436" r="15" fill="#10B981" fill-opacity="0.10" />
+      
+  <g transform="translate(688.0, 426.0) scale(1.25)" fill="#10B981">
+    <path d="M8.01005 0.858582L6.01005 14.8586L7.98995 15.1414L9.98995 1.14142L8.01005 0.858582Z" />
+    <path d="M12.5 11.5L11.0858 10.0858L13.1716 8L11.0858 5.91422L12.5 4.5L16 8L12.5 11.5Z" />
+    <path d="M2.82843 8L4.91421 10.0858L3.5 11.5L0 8L3.5 4.5L4.91421 5.91422L2.82843 8Z" />
+  </g>
+      <text x="726" y="442" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" fill="#1A1A2E">AI 回复使用 Markdown 渲染</text>
+    </g>
+    <g id="ai-row-key">
+      <circle cx="698" cy="478" r="15" fill="#D97757" fill-opacity="0.10" />
+      
+  <g transform="translate(688.0, 468.0) scale(1.25)" fill="#D97757">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M16 5.5C16 8.53757 13.5376 11 10.5 11H7V13H5V15L4 16H0V12L5.16351 6.83649C5.0567 6.40863 5 5.96094 5 5.5C5 2.46243 7.46243 0 10.5 0C13.5376 0 16 2.46243 16 5.5ZM13 4C13 4.55228 12.5523 5 12 5C11.4477 5 11 4.55228 11 4C11 3.44772 11.4477 3 12 3C12.5523 3 13 3.44772 13 4Z" />
+  </g>
+      <text x="726" y="484" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" fill="#1A1A2E">API Key 按供应商保存在浏览器 localStorage</text>
+    </g>
+    <g id="ai-row-model">
+      <circle cx="698" cy="520" r="15" fill="#4A90D9" fill-opacity="0.10" />
+      
+  <g transform="translate(688.0, 510.0) scale(1.25)" fill="#4A90D9">
+    <path d="M3 1H8V3H15V5H8V7H3V5H1V3H3V1Z" />
+    <path d="M13 13H15V11H13V9H8V11H1V13H8V15H13V13Z" />
+  </g>
+      <text x="726" y="526" font-family="Microsoft YaHei, Arial, sans-serif" font-size="17" fill="#1A1A2E">模型 ID 可手动填写或从目录拉取</text>
+    </g>
+
+    <g id="ai-boundary">
+      <path fill="#EF4444" fill-opacity="0.07" d="M693,566 H1187 A9,9 0 0 1 1196,575 V601 A9,9 0 0 1 1187,610 H693 A9,9 0 0 1 684,601 V575 A9,9 0 0 1 693,566 Z" />
+      <path fill="#EF4444" d="M686.50,566 H686.50 A2.50,2.50 0 0 1 689,568.50 V607.50 A2.50,2.50 0 0 1 686.50,610 H686.50 A2.50,2.50 0 0 1 684,607.50 V568.50 A2.50,2.50 0 0 1 686.50,566 Z" />
+      <text x="706" y="594" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" font-weight="600" fill="#1A1A2E">能力边界：未实现自动总结、RAG 或笔记生成</text>
+    </g>
+  </g>
+
+  <g id="footer">
+    <line x1="60" y1="672" x2="1220" y2="672" stroke="#E2E8F0" stroke-width="1" />
+    <text x="60" y="696" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#94A3B8">CloudNote 项目汇报</text>
+    <text x="640" y="696" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="13" fill="#64748B">10 / 12</text>
+    <text x="1220" y="696" text-anchor="end" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#94A3B8">2026.12.14</text>
+  </g>
+</svg>

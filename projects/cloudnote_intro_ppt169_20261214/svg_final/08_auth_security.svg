@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="cardGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F8FAFC" />
+    </linearGradient>
+  </defs>
+
+  <g id="background">
+    <rect width="1280" height="720" fill="#FFFFFF" />
+    <rect x="0" y="0" width="1280" height="6" fill="#D97757" />
+  </g>
+
+  <g id="header">
+    <text x="60" y="50" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" font-weight="700" fill="#D97757" letter-spacing="2">AUTHENTICATION 07</text>
+    <text x="60" y="105" font-family="Microsoft YaHei, Arial, sans-serif" font-size="34" font-weight="700" fill="#1A1A2E">JWT 拦截器在业务入口前完成身份校验</text>
+    <line x1="60" y1="132" x2="1220" y2="132" stroke="#E2E8F0" stroke-width="1.5" />
+  </g>
+
+  <g id="auth-flow">
+    <g id="auth-step-login">
+      <path fill="url(#cardGradient)" stroke="#E2E8F0" stroke-width="1" d="M72,182 H218 A12,12 0 0 1 230,194 V452 A12,12 0 0 1 218,464 H72 A12,12 0 0 1 60,452 V194 A12,12 0 0 1 72,182 Z" />
+      <path fill="#4A90D9" d="M63,182 H227 A3,3 0 0 1 230,185 V185 A3,3 0 0 1 227,188 H63 A3,3 0 0 1 60,185 V185 A3,3 0 0 1 63,182 Z" />
+      <circle cx="145" cy="230" r="29" fill="#4A90D9" fill-opacity="0.12" />
+      
+  <g transform="translate(129.0, 214.0) scale(2.0)" fill="#4A90D9">
+    <path d="M8 7C9.65685 7 11 5.65685 11 4C11 2.34315 9.65685 1 8 1C6.34315 1 5 2.34315 5 4C5 5.65685 6.34315 7 8 7Z" />
+    <path d="M14 12C14 10.3431 12.6569 9 11 9H5C3.34315 9 2 10.3431 2 12V15H14V12Z" />
+  </g>
+      <text x="145" y="288" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="21" font-weight="700" fill="#1A1A2E">注册 / 登录</text>
+      <text x="145" y="335" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">用户名与密码</text>
+      <text x="145" y="362" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">前端提交表单</text>
+    </g>
+
+    <g id="auth-step-bcrypt">
+      <path fill="url(#cardGradient)" stroke="#E2E8F0" stroke-width="1" d="M270,182 H416 A12,12 0 0 1 428,194 V452 A12,12 0 0 1 416,464 H270 A12,12 0 0 1 258,452 V194 A12,12 0 0 1 270,182 Z" />
+      <path fill="#10B981" d="M261,182 H425 A3,3 0 0 1 428,185 V185 A3,3 0 0 1 425,188 H261 A3,3 0 0 1 258,185 V185 A3,3 0 0 1 261,182 Z" />
+      <circle cx="343" cy="230" r="29" fill="#10B981" fill-opacity="0.12" />
+      
+  <g transform="translate(327.0, 214.0) scale(2.0)" fill="#10B981">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M4 6V4C4 1.79086 5.79086 0 8 0C10.2091 0 12 1.79086 12 4V6H14V16H2V6H4ZM6 4C6 2.89543 6.89543 2 8 2C9.10457 2 10 2.89543 10 4V6H6V4ZM7 13V9H9V13H7Z" />
+  </g>
+      <text x="343" y="288" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="21" font-weight="700" fill="#1A1A2E">BCrypt 校验</text>
+      <text x="343" y="335" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">校验密码哈希</text>
+      <text x="343" y="362" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">不存储明文密码</text>
+    </g>
+
+    <g id="auth-step-jwt">
+      <path fill="#FFF9F6" stroke="#D97757" stroke-width="1.5" d="M468,182 H614 A12,12 0 0 1 626,194 V452 A12,12 0 0 1 614,464 H468 A12,12 0 0 1 456,452 V194 A12,12 0 0 1 468,182 Z" />
+      <path fill="#D97757" d="M459,182 H623 A3,3 0 0 1 626,185 V185 A3,3 0 0 1 623,188 H459 A3,3 0 0 1 456,185 V185 A3,3 0 0 1 459,182 Z" />
+      <circle cx="541" cy="230" r="29" fill="#D97757" fill-opacity="0.12" />
+      
+  <g transform="translate(525.0, 214.0) scale(2.0)" fill="#D97757">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M16 5.5C16 8.53757 13.5376 11 10.5 11H7V13H5V15L4 16H0V12L5.16351 6.83649C5.0567 6.40863 5 5.96094 5 5.5C5 2.46243 7.46243 0 10.5 0C13.5376 0 16 2.46243 16 5.5ZM13 4C13 4.55228 12.5523 5 12 5C11.4477 5 11 4.55228 11 4C11 3.44772 11.4477 3 12 3C12.5523 3 13 3.44772 13 4Z" />
+  </g>
+      <text x="541" y="288" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="21" font-weight="700" fill="#1A1A2E">签发 JWT</text>
+      <text x="541" y="335" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">当前配置 7 天</text>
+      <text x="541" y="362" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">写入 userId</text>
+    </g>
+
+    <g id="auth-step-bearer">
+      <path fill="url(#cardGradient)" stroke="#E2E8F0" stroke-width="1" d="M666,182 H812 A12,12 0 0 1 824,194 V452 A12,12 0 0 1 812,464 H666 A12,12 0 0 1 654,452 V194 A12,12 0 0 1 666,182 Z" />
+      <path fill="#4A90D9" d="M657,182 H821 A3,3 0 0 1 824,185 V185 A3,3 0 0 1 821,188 H657 A3,3 0 0 1 654,185 V185 A3,3 0 0 1 657,182 Z" />
+      <circle cx="739" cy="230" r="29" fill="#4A90D9" fill-opacity="0.12" />
+      
+  <g transform="translate(723.0, 214.0) scale(2.0)" fill="#4A90D9">
+    <path d="M8.01005 0.858582L6.01005 14.8586L7.98995 15.1414L9.98995 1.14142L8.01005 0.858582Z" />
+    <path d="M12.5 11.5L11.0858 10.0858L13.1716 8L11.0858 5.91422L12.5 4.5L16 8L12.5 11.5Z" />
+    <path d="M2.82843 8L4.91421 10.0858L3.5 11.5L0 8L3.5 4.5L4.91421 5.91422L2.82843 8Z" />
+  </g>
+      <text x="739" y="288" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="21" font-weight="700" fill="#1A1A2E">Bearer Token</text>
+      <text x="739" y="335" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">Axios 自动添加</text>
+      <text x="739" y="362" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">Authorization 请求头</text>
+    </g>
+
+    <g id="auth-step-interceptor">
+      <path fill="url(#cardGradient)" stroke="#E2E8F0" stroke-width="1" d="M864,182 H1010 A12,12 0 0 1 1022,194 V452 A12,12 0 0 1 1010,464 H864 A12,12 0 0 1 852,452 V194 A12,12 0 0 1 864,182 Z" />
+      <path fill="#D97757" d="M855,182 H1019 A3,3 0 0 1 1022,185 V185 A3,3 0 0 1 1019,188 H855 A3,3 0 0 1 852,185 V185 A3,3 0 0 1 855,182 Z" />
+      <circle cx="937" cy="230" r="29" fill="#D97757" fill-opacity="0.12" />
+      
+  <g transform="translate(921.0, 214.0) scale(2.0)" fill="#D97757">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M8 16L4.35009 13.3929C2.24773 11.8912 1 9.46667 1 6.88306V3L8 0L15 3V6.88306C15 9.46667 13.7523 11.8912 11.6499 13.3929L8 16ZM12.2071 5.70711L10.7929 4.29289L7 8.08579L5.20711 6.29289L3.79289 7.70711L7 10.9142L12.2071 5.70711Z" />
+  </g>
+      <text x="937" y="288" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="21" font-weight="700" fill="#1A1A2E">JwtInterceptor</text>
+      <text x="937" y="335" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">验证令牌有效性</text>
+      <text x="937" y="362" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">写入请求上下文</text>
+    </g>
+
+    <g id="auth-step-owner">
+      <path fill="url(#cardGradient)" stroke="#E2E8F0" stroke-width="1" d="M1062,182 H1208 A12,12 0 0 1 1220,194 V452 A12,12 0 0 1 1208,464 H1062 A12,12 0 0 1 1050,452 V194 A12,12 0 0 1 1062,182 Z" />
+      <path fill="#10B981" d="M1053,182 H1217 A3,3 0 0 1 1220,185 V185 A3,3 0 0 1 1217,188 H1053 A3,3 0 0 1 1050,185 V185 A3,3 0 0 1 1053,182 Z" />
+      <circle cx="1135" cy="230" r="29" fill="#10B981" fill-opacity="0.12" />
+      
+  <g transform="translate(1119.0, 214.0) scale(2.0)" fill="#10B981">
+    <path d="M13.1371 6.91018C13.4184 6.7695 13.7123 6.59981 14 6.40001V8C14 9.65685 11.3137 11 8 11C4.68629 11 2 9.65685 2 8V6.40001C2.28772 6.59981 2.58158 6.7695 2.86293 6.91018C4.28096 7.61919 6.09998 8 8 8C9.90002 8 11.719 7.61919 13.1371 6.91018Z" />
+    <path d="M2 11.4V13C2 14.6569 4.68629 16 8 16C11.3137 16 14 14.6569 14 13V11.4C13.7123 11.5998 13.4184 11.7695 13.1371 11.9102C11.719 12.6192 9.90002 13 8 13C6.09998 13 4.28096 12.6192 2.86293 11.9102C2.58158 11.7695 2.28772 11.5998 2 11.4Z" />
+    <path d="M8 0C11.3137 0 14 1.34315 14 3C14 4.65685 11.3137 6 8 6C4.68629 6 2 4.65685 2 3C2 1.34315 4.68629 0 8 0Z" />
+  </g>
+      <text x="1135" y="288" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="21" font-weight="700" fill="#1A1A2E">业务校验</text>
+      <text x="1135" y="335" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">Service 校验 userId</text>
+      <text x="1135" y="362" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">读取、更新、删除</text>
+      <text x="1135" y="389" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">均验证数据所有权</text>
+    </g>
+  </g>
+
+  <g id="auth-arrows">
+    <g id="auth-arrow-1">
+      <line x1="232" y1="323" x2="248" y2="323" stroke="#94A3B8" stroke-width="2.5" />
+      <polygon points="256,323 247,318 247,328" fill="#94A3B8" />
+    </g>
+    <g id="auth-arrow-2">
+      <line x1="430" y1="323" x2="446" y2="323" stroke="#94A3B8" stroke-width="2.5" />
+      <polygon points="454,323 445,318 445,328" fill="#94A3B8" />
+    </g>
+    <g id="auth-arrow-3">
+      <line x1="628" y1="323" x2="644" y2="323" stroke="#94A3B8" stroke-width="2.5" />
+      <polygon points="652,323 643,318 643,328" fill="#94A3B8" />
+    </g>
+    <g id="auth-arrow-4">
+      <line x1="826" y1="323" x2="842" y2="323" stroke="#94A3B8" stroke-width="2.5" />
+      <polygon points="850,323 841,318 841,328" fill="#94A3B8" />
+    </g>
+    <g id="auth-arrow-5">
+      <line x1="1024" y1="323" x2="1040" y2="323" stroke="#94A3B8" stroke-width="2.5" />
+      <polygon points="1048,323 1039,318 1039,328" fill="#94A3B8" />
+    </g>
+  </g>
+
+  <g id="security-evidence">
+    <g id="evidence-bcrypt">
+      <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" d="M72,494 H320 A12,12 0 0 1 332,506 V606 A12,12 0 0 1 320,618 H72 A12,12 0 0 1 60,606 V506 A12,12 0 0 1 72,494 Z" />
+      <circle cx="102" cy="536" r="24" fill="#10B981" fill-opacity="0.12" />
+      
+  <g transform="translate(88.0, 522.0) scale(1.75)" fill="#10B981">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M4 6V4C4 1.79086 5.79086 0 8 0C10.2091 0 12 1.79086 12 4V6H14V16H2V6H4ZM6 4C6 2.89543 6.89543 2 8 2C9.10457 2 10 2.89543 10 4V6H6V4ZM7 13V9H9V13H7Z" />
+  </g>
+      <text x="140" y="533" font-family="Microsoft YaHei, Arial, sans-serif" font-size="19" font-weight="700" fill="#1A1A2E">BCrypt 密码存储</text>
+      <text x="140" y="561" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">哈希校验后签发登录态</text>
+      <text x="84" y="596" font-family="Consolas, Microsoft YaHei, monospace" font-size="13" fill="#10B981">BCrypt.hashpw / checkpw</text>
+    </g>
+
+    <g id="evidence-jwt">
+      <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" d="M368,494 H616 A12,12 0 0 1 628,506 V606 A12,12 0 0 1 616,618 H368 A12,12 0 0 1 356,606 V506 A12,12 0 0 1 368,494 Z" />
+      <circle cx="398" cy="536" r="24" fill="#4A90D9" fill-opacity="0.12" />
+      
+  <g transform="translate(384.0, 522.0) scale(1.75)" fill="#4A90D9">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M16 5.5C16 8.53757 13.5376 11 10.5 11H7V13H5V15L4 16H0V12L5.16351 6.83649C5.0567 6.40863 5 5.96094 5 5.5C5 2.46243 7.46243 0 10.5 0C13.5376 0 16 2.46243 16 5.5ZM13 4C13 4.55228 12.5523 5 12 5C11.4477 5 11 4.55228 11 4C11 3.44772 11.4477 3 12 3C12.5523 3 13 3.44772 13 4Z" />
+  </g>
+      <text x="436" y="533" font-family="Microsoft YaHei, Arial, sans-serif" font-size="19" font-weight="700" fill="#1A1A2E">JWT 无状态认证</text>
+      <text x="436" y="561" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">Token 有效期由配置控制</text>
+      <text x="380" y="596" font-family="Consolas, Microsoft YaHei, monospace" font-size="13" fill="#4A90D9">HS256 / expiration 7 天</text>
+    </g>
+
+    <g id="evidence-isolation">
+      <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" d="M664,494 H912 A12,12 0 0 1 924,506 V606 A12,12 0 0 1 912,618 H664 A12,12 0 0 1 652,606 V506 A12,12 0 0 1 664,494 Z" />
+      <circle cx="694" cy="536" r="24" fill="#D97757" fill-opacity="0.12" />
+      
+  <g transform="translate(680.0, 522.0) scale(1.75)" fill="#D97757">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M8 16L4.35009 13.3929C2.24773 11.8912 1 9.46667 1 6.88306V3L8 0L15 3V6.88306C15 9.46667 13.7523 11.8912 11.6499 13.3929L8 16ZM12.2071 5.70711L10.7929 4.29289L7 8.08579L5.20711 6.29289L3.79289 7.70711L7 10.9142L12.2071 5.70711Z" />
+  </g>
+      <text x="732" y="533" font-family="Microsoft YaHei, Arial, sans-serif" font-size="19" font-weight="700" fill="#1A1A2E">用户数据隔离</text>
+      <text x="732" y="561" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">以当前 userId 为访问边界</text>
+      <text x="676" y="596" font-family="Consolas, Microsoft YaHei, monospace" font-size="13" fill="#D97757">request attribute + UserContext</text>
+    </g>
+
+    <g id="evidence-validation">
+      <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" d="M960,494 H1208 A12,12 0 0 1 1220,506 V606 A12,12 0 0 1 1208,618 H960 A12,12 0 0 1 948,606 V506 A12,12 0 0 1 960,494 Z" />
+      <circle cx="990" cy="536" r="24" fill="#10B981" fill-opacity="0.12" />
+      
+  <g transform="translate(976.0, 522.0) scale(1.75)" fill="#10B981">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M8 16C12.4183 16 16 12.4183 16 8C16 3.58172 12.4183 0 8 0C3.58172 0 0 3.58172 0 8C0 12.4183 3.58172 16 8 16ZM12.7071 5.70711L11.2929 4.29289L6.5 9.08579L4.70711 7.29289L3.29289 8.70711L6.5 11.9142L12.7071 5.70711Z" />
+  </g>
+      <text x="1028" y="533" font-family="Microsoft YaHei, Arial, sans-serif" font-size="19" font-weight="700" fill="#1A1A2E">统一校验与异常</text>
+      <text x="1028" y="561" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" fill="#64748B">DTO 校验与全局异常处理</text>
+      <text x="972" y="596" font-family="Consolas, Microsoft YaHei, monospace" font-size="13" fill="#10B981">Result&lt;T&gt; / RestControllerAdvice</text>
+    </g>
+  </g>
+
+  <g id="footer">
+    <line x1="60" y1="672" x2="1220" y2="672" stroke="#E2E8F0" stroke-width="1" />
+    <text x="60" y="696" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#94A3B8">CloudNote 项目汇报</text>
+    <text x="640" y="696" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="13" fill="#64748B">08 / 12</text>
+    <text x="1220" y="696" text-anchor="end" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" fill="#94A3B8">2026.12.14</text>
+  </g>
+</svg>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A1A2E" />
+      <stop offset="50%" stop-color="#16213E" />
+      <stop offset="100%" stop-color="#0F0F1A" />
+    </linearGradient>
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D97757" />
+      <stop offset="100%" stop-color="#E8956F" />
+    </linearGradient>
+    <radialGradient id="glowOrange" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D97757" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#D97757" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4A90D9" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#4A90D9" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <g id="background">
+    <rect width="1280" height="720" fill="url(#bgGradient)" />
+    <g stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1">
+      <line x1="0" y1="180" x2="1280" y2="180" />
+      <line x1="0" y1="360" x2="1280" y2="360" />
+      <line x1="0" y1="540" x2="1280" y2="540" />
+      <line x1="320" y1="0" x2="320" y2="720" />
+      <line x1="640" y1="0" x2="640" y2="720" />
+      <line x1="960" y1="0" x2="960" y2="720" />
+    </g>
+    <ellipse cx="1090" cy="150" rx="310" ry="210" fill="url(#glowOrange)" />
+    <ellipse cx="190" cy="560" rx="270" ry="190" fill="url(#glowBlue)" />
+  </g>
+
+  <g id="knowledge-network">
+    <g fill="none" stroke="#4A90D9" stroke-opacity="0.36" stroke-width="1.5">
+      <path d="M84,196 C190,128 286,160 360,224" />
+      <path d="M360,224 C430,286 486,270 536,208" />
+      <path d="M924,500 C1006,438 1106,440 1188,498" />
+      <path d="M1188,498 C1140,572 1052,588 976,554" />
+      <path d="M360,224 L320,520" />
+      <path d="M924,500 L1164,190" />
+    </g>
+    <g fill="#4A90D9" fill-opacity="0.72">
+      <circle cx="84" cy="196" r="5" />
+      <circle cx="360" cy="224" r="8" />
+      <circle cx="536" cy="208" r="5" />
+      <circle cx="320" cy="520" r="5" />
+      <circle cx="924" cy="500" r="6" />
+      <circle cx="1188" cy="498" r="8" />
+      <circle cx="976" cy="554" r="4" />
+    </g>
+    <g fill="#D97757" fill-opacity="0.86">
+      <circle cx="1164" cy="190" r="7" />
+      <circle cx="1042" cy="120" r="4" />
+      <circle cx="154" cy="494" r="6" />
+      <circle cx="708" cy="126" r="4" />
+    </g>
+  </g>
+
+  <g id="cover-header">
+    <path fill="url(#accentGradient)" d="M62,60 H146 A2,2 0 0 1 148,62 V62 A2,2 0 0 1 146,64 H62 A2,2 0 0 1 60,62 V62 A2,2 0 0 1 62,60 Z" />
+    <text x="60" y="100" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" font-weight="700" fill="#D97757" letter-spacing="2">GRADUATION PROJECT 2026</text>
+  </g>
+
+  <g id="cover-title">
+    <text x="640" y="300" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="56" font-weight="700" fill="#FFFFFF">CloudNote 云笔记管理系统</text>
+    <text x="640" y="366" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="26" font-weight="400" fill="#FFFFFF" fill-opacity="0.86">基于 Spring Boot + Vue 3 的个人知识工作台</text>
+    <path fill="url(#accentGradient)" d="M541.50,402 H738.50 A1.50,1.50 0 0 1 740,403.50 V403.50 A1.50,1.50 0 0 1 738.50,405 H541.50 A1.50,1.50 0 0 1 540,403.50 V403.50 A1.50,1.50 0 0 1 541.50,402 Z" />
+    <text x="640" y="468" text-anchor="middle" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="400" fill="#FFFFFF" fill-opacity="0.76">记录、整理、找回、回顾与 AI 学习辅助</text>
+  </g>
+
+  <g id="cover-footer">
+    <rect x="60" y="650" width="1160" height="1" fill="#FFFFFF" fill-opacity="0.12" />
+    <text x="60" y="682" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#94A3B8">2026.12.14</text>
+    <text x="1220" y="682" text-anchor="end" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" fill="#94A3B8">张桂泉 学号 23002953</text>
+  </g>
+</svg>
