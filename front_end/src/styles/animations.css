@@ -7,6 +7,41 @@
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* 统一按钮和可点击控件的反馈效果 */
+.el-button,
+button:not(:disabled),
+[role="button"],
+a,
+.el-menu-item,
+.el-dropdown-menu__item,
+.el-select-dropdown__item,
+.el-tag,
+.tag-item,
+.category-item {
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease,
+    box-shadow 0.18s ease, transform 0.12s ease, opacity 0.18s ease;
+}
+
+.el-button:not(:disabled):active,
+button:not(:disabled):active,
+[role="button"]:active,
+a:active,
+.el-menu-item:active,
+.el-dropdown-menu__item:active,
+.tag-item:active,
+.category-item:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* 页面切换动画 */
 .fade-enter-active,
 .fade-leave-active {

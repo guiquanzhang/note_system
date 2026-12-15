@@ -1,20 +1,23 @@
 /* 全局按钮过渡效果 */
 
-/* 通用按钮过渡 */
-.el-button {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+/* 通用按钮过渡 - 提高优先级 */
+.el-button,
+button.el-button {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
 /* 悬停效果 */
-.el-button:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+.el-button:hover:not(:disabled),
+button.el-button:hover:not(:disabled) {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
 }
 
 /* 点击效果 */
-.el-button:active:not(:disabled) {
-  transform: scale(0.95);
-  transition: transform 0.1s;
+.el-button:active:not(:disabled),
+button.el-button:active:not(:disabled) {
+  transform: scale(0.95) !important;
+  transition: transform 0.1s !important;
 }
 
 /* 禁用状态不应用动画 */

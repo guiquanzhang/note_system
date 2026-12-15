@@ -7,6 +7,8 @@
   --text-color: #303133;
   --text-color-secondary: #606266;
   --border-color: #e4e7ed;
+  --wash: rgba(0, 0, 0, 0.02);
+  --ink: #17344b;
 }
 
 /* 暗色主题 */
@@ -18,6 +20,84 @@ html.dark {
   --text-color: #e5e5e5;
   --text-color-secondary: #a8a8a8;
   --border-color: #3c3c3c;
+  --wash: rgba(255, 255, 255, 0.05);
+  --ink: #e5e5e5;
+}
+
+/* 暗色主题 Element Plus 组件适配 */
+html.dark .el-input__wrapper,
+html.dark .el-textarea__inner,
+html.dark .el-select .el-input__wrapper,
+html.dark .el-button--default {
+  background-color: var(--card-bg-color) !important;
+  color: var(--text-color) !important;
+  border-color: var(--border-color) !important;
+}
+
+html.dark .el-popper.is-light,
+html.dark .el-select-dropdown,
+html.dark .el-dropdown-menu {
+  background-color: var(--card-bg-color) !important;
+  border-color: var(--border-color) !important;
+}
+
+html.dark .el-select-dropdown__item,
+html.dark .el-dropdown-menu__item {
+  color: var(--text-color) !important;
+}
+
+html.dark .el-select-dropdown__item:hover,
+html.dark .el-dropdown-menu__item:hover {
+  background-color: var(--wash) !important;
+}
+
+html.dark .el-dialog,
+html.dark .el-message-box {
+  background-color: var(--card-bg-color) !important;
+  border-color: var(--border-color) !important;
+}
+
+html.dark .el-dialog__header,
+html.dark .el-message-box__header {
+  color: var(--text-color) !important;
+}
+
+html.dark .el-dialog__body,
+html.dark .el-message-box__content {
+  color: var(--text-color-secondary) !important;
+}
+
+html.dark .el-pagination button,
+html.dark .el-pager li {
+  background-color: var(--card-bg-color) !important;
+  color: var(--text-color) !important;
+}
+
+html.dark .el-tag {
+  background-color: rgba(64, 158, 255, 0.1) !important;
+  border-color: rgba(64, 158, 255, 0.2) !important;
+  color: #409eff !important;
+}
+
+html.dark .glass-card,
+html.dark .glass-modal,
+html.dark .glass-navbar,
+html.dark .glass-sidebar {
+  background: color-mix(in srgb, var(--card-bg-color) 92%, transparent) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-color);
+}
+
+html.dark .glass-card:hover {
+  background: color-mix(in srgb, var(--card-bg-color) 96%, transparent) !important;
+}
+
+html.dark .glass-button,
+html.dark .glass-input,
+html.dark .glass-tag {
+  background: color-mix(in srgb, var(--card-bg-color) 88%, transparent) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-color) !important;
 }
 
 /* 应用主题变量 */
@@ -93,12 +173,108 @@ html.dark .security-item:hover {
 /* 护眼蓝主题 */
 html.blue {
   color-scheme: dark;
-  
+
   --bg-color: #1a2332;
   --card-bg-color: #243447;
   --text-color: #d4e4f7;
   --text-color-secondary: #9db4d0;
   --border-color: #2d4159;
+  --wash: rgba(100, 150, 200, 0.1);
+  --ink: #d4e4f7;
+
+  /* Element Plus 默认暗色变量只匹配 html.dark；护眼蓝也提供同一套变量，避免下拉框、弹窗等仍显示白底。 */
+  --el-bg-color-page: #1a2332;
+  --el-bg-color: #243447;
+  --el-bg-color-overlay: #2a3c52;
+  --el-text-color-primary: #d4e4f7;
+  --el-text-color-regular: #c0d2e8;
+  --el-text-color-secondary: #9db4d0;
+  --el-text-color-placeholder: #829bb9;
+  --el-border-color: #3a506b;
+  --el-border-color-light: #334962;
+  --el-border-color-lighter: #2d4159;
+  --el-fill-color-blank: #243447;
+  --el-fill-color: #2d4159;
+  --el-fill-color-light: #293d53;
+  --el-fill-color-lighter: #26394e;
+  --el-mask-color: rgba(5, 13, 24, 0.72);
+  --el-box-shadow-light: 0 2px 12px rgba(0, 0, 0, 0.24);
+}
+
+/* 护眼蓝主题 Element Plus 组件适配 */
+html.blue .el-input__wrapper,
+html.blue .el-textarea__inner,
+html.blue .el-select .el-input__wrapper,
+html.blue .el-button--default {
+  background-color: var(--card-bg-color) !important;
+  color: var(--text-color) !important;
+  border-color: var(--border-color) !important;
+}
+
+html.blue .el-popper.is-light,
+html.blue .el-select-dropdown,
+html.blue .el-dropdown-menu {
+  background-color: var(--card-bg-color) !important;
+  border-color: var(--border-color) !important;
+}
+
+html.blue .el-select-dropdown__item,
+html.blue .el-dropdown-menu__item {
+  color: var(--text-color) !important;
+}
+
+html.blue .el-select-dropdown__item:hover,
+html.blue .el-dropdown-menu__item:hover {
+  background-color: var(--wash) !important;
+}
+
+html.blue .el-dialog,
+html.blue .el-message-box {
+  background-color: var(--card-bg-color) !important;
+  border-color: var(--border-color) !important;
+}
+
+html.blue .el-dialog__header,
+html.blue .el-message-box__header {
+  color: var(--text-color) !important;
+}
+
+html.blue .el-dialog__body,
+html.blue .el-message-box__content {
+  color: var(--text-color-secondary) !important;
+}
+
+html.blue .el-pagination button,
+html.blue .el-pager li {
+  background-color: var(--card-bg-color) !important;
+  color: var(--text-color) !important;
+}
+
+html.blue .el-tag {
+  background-color: rgba(100, 150, 255, 0.15) !important;
+  border-color: rgba(100, 150, 255, 0.3) !important;
+  color: #7ea4ff !important;
+}
+
+html.blue .glass-card,
+html.blue .glass-modal,
+html.blue .glass-navbar,
+html.blue .glass-sidebar {
+  background: color-mix(in srgb, var(--card-bg-color) 92%, transparent) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-color);
+}
+
+html.blue .glass-card:hover {
+  background: color-mix(in srgb, var(--card-bg-color) 96%, transparent) !important;
+}
+
+html.blue .glass-button,
+html.blue .glass-input,
+html.blue .glass-tag {
+  background: color-mix(in srgb, var(--card-bg-color) 88%, transparent) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-color) !important;
 }
 
 html.blue body {
@@ -173,3 +349,182 @@ html.blue .security-item:hover {
 html.blue .pagination {
   background-color: var(--card-bg-color);
 }
+
+html.dark .note-detail-page,
+html.dark .note-edit-page,
+html.dark .search-page,
+html.dark .category-page,
+html.dark .tag-list-page,
+html.dark .profile-page {
+  background-color: var(--bg-color) !important;
+  color: var(--text-color);
+}
+
+html.blue .note-detail-page,
+html.blue .note-edit-page,
+html.blue .search-page,
+html.blue .category-page,
+html.blue .tag-list-page,
+html.blue .profile-page {
+  background-color: var(--bg-color) !important;
+  color: var(--text-color);
+}
+
+html.dark .auth-container,
+html.blue .auth-container,
+html.dark .login-card,
+html.blue .login-card,
+html.dark .register-card,
+html.blue .register-card {
+  background: var(--card-bg-color) !important;
+  color: var(--text-color);
+}
+
+html.dark .note-content,
+html.dark .note-title,
+html.dark .page-header h2,
+html.dark .stat-value,
+html.dark .feature-title,
+html.dark .item-title,
+html.dark .item-desc,
+html.dark .section-title,
+html.dark .section-subtitle,
+html.dark .hero-title,
+html.dark .hero-description,
+html.dark .card-text,
+html.dark .feature-description,
+html.dark .stat-label,
+html.dark .cta-title,
+html.dark .cta-description,
+html.dark .search-page,
+html.dark .category-page,
+html.dark .tag-list-page,
+html.dark .profile-page,
+html.blue .note-content,
+html.blue .note-title,
+html.blue .page-header h2,
+html.blue .stat-value,
+html.blue .feature-title,
+html.blue .item-title,
+html.blue .item-desc,
+html.blue .section-title,
+html.blue .section-subtitle,
+html.blue .hero-title,
+html.blue .hero-description,
+html.blue .card-text,
+html.blue .feature-description,
+html.blue .stat-label,
+html.blue .cta-title,
+html.blue .cta-description,
+html.blue .search-page,
+html.blue .category-page,
+html.blue .tag-list-page,
+html.blue .profile-page {
+  color: var(--text-color) !important;
+}
+
+html.dark .el-card,
+html.dark .category-card,
+html.dark .search-card,
+html.dark .el-table,
+html.dark .el-table tr,
+html.dark .el-table th.el-table__cell,
+html.dark .el-table td.el-table__cell,
+html.dark .el-table__inner-wrapper::before,
+html.blue .el-card,
+html.blue .category-card,
+html.blue .search-card,
+html.blue .el-table,
+html.blue .el-table tr,
+html.blue .el-table th.el-table__cell,
+html.blue .el-table td.el-table__cell,
+html.blue .el-table__inner-wrapper::before {
+  background-color: var(--card-bg-color) !important;
+  color: var(--text-color) !important;
+  border-color: var(--border-color) !important;
+}
+
+html.dark .el-table::before,
+html.blue .el-table::before { background-color: var(--border-color) !important; }
+
+html.dark .note-content,
+html.blue .note-content { color: var(--text-color) !important; }
+
+html.dark .note-content p,
+html.dark .note-content li,
+html.dark .note-content h1,
+html.dark .note-content h2,
+html.dark .note-content h3,
+html.blue .note-content p,
+html.blue .note-content li,
+html.blue .note-content h1,
+html.blue .note-content h2,
+html.blue .note-content h3 {
+  color: var(--text-color) !important;
+}
+
+html.dark .note-content code,
+html.dark .note-content pre,
+html.blue .note-content code,
+html.blue .note-content pre {
+  background: var(--wash) !important;
+  color: var(--text-color) !important;
+}
+
+html.dark .ql-toolbar.ql-snow,
+html.dark .ql-container.ql-snow,
+html.blue .ql-toolbar.ql-snow,
+html.blue .ql-container.ql-snow {
+  background: var(--card-bg-color) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-color) !important;
+}
+
+html.dark .ql-editor,
+html.blue .ql-editor { color: var(--text-color) !important; }
+
+html.dark .ql-toolbar .ql-stroke,
+html.blue .ql-toolbar .ql-stroke { stroke: var(--text-color-secondary) !important; }
+
+html.dark .ql-toolbar .ql-fill,
+html.blue .ql-toolbar .ql-fill { fill: var(--text-color-secondary) !important; }
+
+html.dark .ql-toolbar .ql-picker,
+html.dark .ql-toolbar .ql-picker-label,
+html.blue .ql-toolbar .ql-picker,
+html.blue .ql-toolbar .ql-picker-label { color: var(--text-color) !important; }
+
+html.dark .ai-assistant-page,
+html.blue .ai-assistant-page { background: var(--bg-color) !important; color: var(--text-color); }
+
+html.dark .ai-assistant-page header,
+html.dark .ai-assistant-page footer,
+html.dark .ai-assistant-page .message-bubble,
+html.blue .ai-assistant-page header,
+html.blue .ai-assistant-page footer,
+html.blue .ai-assistant-page .message-bubble {
+  background: var(--card-bg-color) !important;
+  color: var(--text-color) !important;
+  border-color: var(--border-color);
+}
+
+html.dark .ai-assistant-page h2,
+html.dark .ai-assistant-page .input-actions,
+html.blue .ai-assistant-page h2,
+html.blue .ai-assistant-page .input-actions { color: var(--text-color) !important; }
+
+html.dark .report,
+html.blue .report {
+  background: var(--card-bg-color) !important;
+  color: var(--text-color);
+  border-color: var(--border-color) !important;
+}
+
+/* 主题色下避免固定白色的编辑与内容面板形成亮色块。 */
+html.dark .note-detail-page,
+html.dark .note-edit-page,
+html.blue .note-detail-page,
+html.blue .note-edit-page {
+  background-color: var(--bg-color) !important;
+}
+

@@ -141,23 +141,25 @@ const changeTheme = (theme) => {
 
 // 应用主题
 const applyTheme = (theme) => {
-  let actualTheme = theme
-  if (theme === 'auto') {
-    const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-    actualTheme = isDark ? 'dark' : 'light'
-  }
-  
+  const actualTheme = theme === 'auto'
+    ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    : theme
+
   const html = document.documentElement
-  // 移除所有主题类
   html.classList.remove('dark', 'blue')
-  
+  html.removeAttribute('data-theme')
+
   if (actualTheme === 'dark') {
     html.classList.add('dark')
+    html.setAttribute('data-theme', 'dark')
     html.style.colorScheme = 'dark'
   } else if (actualTheme === 'blue') {
-    html.classList.add('blue')
+    // 启用 Element Plus 暗色变量作为基础，再覆盖为护眼蓝配色，避免白色浮层。
+    html.classList.add('dark', 'blue')
+    html.setAttribute('data-theme', 'blue')
     html.style.colorScheme = 'dark'
   } else {
+    html.setAttribute('data-theme', 'light')
     html.style.colorScheme = 'light'
   }
 }

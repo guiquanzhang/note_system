@@ -5,6 +5,7 @@ import com.cloudnote.dto.CategoryDTO;
 import com.cloudnote.entity.Category;
 import com.cloudnote.mapper.CategoryMapper;
 import com.cloudnote.service.CategoryService;
+import com.cloudnote.vo.CategoryVO;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
@@ -49,10 +50,7 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
-    public List<Category> getCategoryList(Integer userId) {
-        LambdaQueryWrapper<Category> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(Category::getUserId, userId)
-               .orderByDesc(Category::getCreatedAt);
-        return categoryMapper.selectList(wrapper);
+    public List<CategoryVO> getCategoryList(Integer userId) {
+        return categoryMapper.selectCategoriesWithCount(userId);
     }
 }

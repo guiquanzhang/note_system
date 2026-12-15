@@ -2,8 +2,8 @@ package com.cloudnote.controller;
 
 import com.cloudnote.common.Result;
 import com.cloudnote.dto.CategoryDTO;
-import com.cloudnote.entity.Category;
 import com.cloudnote.service.CategoryService;
+import com.cloudnote.vo.CategoryVO;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
@@ -43,8 +43,8 @@ public class CategoryController {
     }
 
     @GetMapping("/list")
-    public Result<List<Category>> getCategoryList(@RequestAttribute Integer userId) {
-        List<Category> list = categoryService.getCategoryList(userId);
+    public Result<List<CategoryVO>> getCategoryList(@RequestAttribute Integer userId) {
+        List<CategoryVO> list = categoryService.getCategoryList(userId);
         return Result.success(list);
     }
 }

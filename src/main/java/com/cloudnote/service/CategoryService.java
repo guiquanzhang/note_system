@@ -2,6 +2,7 @@ package com.cloudnote.service;
 
 import com.cloudnote.dto.CategoryDTO;
 import com.cloudnote.entity.Category;
+import com.cloudnote.vo.CategoryVO;
 
 import java.util.List;
 
@@ -26,7 +27,7 @@ public interface CategoryService {
     void deleteCategory(Integer categoryId, Integer userId);
     
     /**
-     * 获取用户所有分类
+     * 获取用户所有分类（包含笔记数量）
      */
-    List<Category> getCategoryList(Integer userId);
+    List<CategoryVO> getCategoryList(Integer userId);
 }

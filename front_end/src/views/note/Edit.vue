@@ -23,49 +23,49 @@
         </el-form-item>
 
         <el-form-item label="分类">
-          <el-select
-            v-model="noteForm.categoryId"
-            placeholder="请选择分类（可选）"
+          <el-autocomplete
+            v-model="categoryInput"
+            :fetch-suggestions="queryCategories"
+            placeholder="选择已有分类，或输入名称新建"
             clearable
             style="width: 300px"
-          >
-            <el-option
-              v-for="category in categoryStore.categoryList"
-              :key="category.categoryId"
-              :label="category.name"
-              :value="category.categoryId"
-            />
-          </el-select>
+            value-key="value"
+            @select="selectCategory"
+            @clear="clearCategory"
+          />
         </el-form-item>
 
         <el-form-item label="标签">
-          <el-select
-            v-model="selectedTags"
-            multiple
-            filterable
-            allow-create
-            default-first-option
-            placeholder="选择或输入标签，按回车添加"
-            style="width: 100%"
-            @change="handleTagsChange"
+          <el-input
+            v-model="tagInput"
+            placeholder="输入标签后按 Enter 或点击添加"
+            maxlength="20"
+            @keyup.enter.prevent="addTag"
           >
-            <el-option
+            <template #append>
+              <el-button @click="addTag">添加</el-button>
+            </template>
+          </el-input>
+          <div v-if="availableTags.length" class="available-tags">
+            <span class="tag-hint">已有标签：</span>
+            <el-tag
               v-for="tag in availableTags"
               :key="tag.tagId"
-              :label="tag.name"
-              :value="tag.name"
+              :type="selectedTags.includes(tag.name) ? 'success' : 'info'"
+              effect="plain"
+              class="available-tag"
+              @click="toggleTag(tag.name)"
             >
-              <span :style="{ color: tag.color || '#667eea' }">{{ tag.name }}</span>
-              <span style="float: right; color: #8492a6; font-size: 13px">{{ tag.count }} 次</span>
-            </el-option>
-          </el-select>
-          <div v-if="selectedTags.length > 0" class="selected-tags">
+              {{ tag.name }}<span class="tag-count">{{ tag.count }}</span>
+            </el-tag>
+          </div>
+          <div v-if="selectedTags.length" class="selected-tags">
+            <span class="tag-hint">本篇标签：</span>
             <el-tag
               v-for="tag in selectedTags"
               :key="tag"
               closable
               @close="removeTag(tag)"
-              style="margin-right: 8px; margin-top: 8px"
             >
               {{ tag }}
             </el-tag>
@@ -120,9 +120,11 @@ const quillEditorRef = ref(null)
 
 // 可用标签列表
 const availableTags = ref([])
+const tagInput = ref('')
 
 // 选中的标签
 const selectedTags = ref([])
+const categoryInput = ref('')
 
 // 笔记表单
 const noteForm = reactive({
@@ -331,14 +333,75 @@ const loadTags = async () => {
   }
 }
 
-// 标签变化处理
-const handleTagsChange = (tags) => {
-  noteForm.tags = tags.join(',')
+// 输入分类名称时提供现有分类建议。
+const queryCategories = (query, callback) => {
+  const keyword = query.trim().toLocaleLowerCase()
+  const suggestions = categoryStore.categoryList
+    .filter(category => !keyword || category.name.toLocaleLowerCase().includes(keyword))
+    .map(category => ({ value: category.name, categoryId: category.categoryId }))
+  callback(suggestions)
+}
+
+const selectCategory = (category) => {
+  noteForm.categoryId = category.categoryId
+  categoryInput.value = category.value
+}
+
+const clearCategory = () => {
+  categoryInput.value = ''
+  noteForm.categoryId = null
+}
+
+// 输入的名称与已有分类匹配则复用，否则新建并保存其 ID。
+const commitCategoryInput = async () => {
+  const name = categoryInput.value.trim()
+  if (!name) {
+    noteForm.categoryId = null
+    return true
+  }
+
+  const existing = categoryStore.categoryList.find(category => category.name === name)
+  if (existing) {
+    noteForm.categoryId = existing.categoryId
+    return true
+  }
+
+  try {
+    await categoryStore.createCategory({ name })
+    const created = categoryStore.categoryList.find(category => category.name === name)
+    if (!created) throw new Error('分类创建后未能读取到分类记录')
+    noteForm.categoryId = created.categoryId
+    return true
+  } catch (error) {
+    console.error('创建分类失败:', error)
+    ElMessage.error(error.message || '创建分类失败')
+    noteForm.categoryId = null
+    return false
+  }
+}
+
+// 将输入文字加入当前笔记标签；用逗号粘贴的多个标签也会逐一拆分。
+const addTag = () => {
+  const names = tagInput.value.split(',').map(name => name.trim()).filter(Boolean)
+  names.forEach(name => {
+    if (!selectedTags.value.includes(name)) selectedTags.value.push(name)
+  })
+  tagInput.value = ''
+  noteForm.tags = selectedTags.value.join(',')
+}
+
+const toggleTag = (name) => {
+  if (selectedTags.value.includes(name)) {
+    removeTag(name)
+    return
+  }
+  selectedTags.value.push(name)
+  noteForm.tags = selectedTags.value.join(',')
 }
 
 // 移除标签
 const removeTag = (tag) => {
-  selectedTags.value = selectedTags.value.filter(t => t !== tag)
+  selectedTags.value = selectedTags.value.filter(item => item !== tag)
   noteForm.tags = selectedTags.value.join(',')
 }
 
@@ -350,6 +413,11 @@ const loadNoteDetail = async () => {
     // 将相对路径的图片 URL 转换为完整 URL，用于编辑器显示
     noteForm.content = processNoteContent(note.content || '')
     noteForm.categoryId = note.categoryId
+    categoryInput.value = note.categoryId == null
+      ? ''
+      : (categoryStore.getCategoryName(note.categoryId) === '未分类'
+          ? ''
+          : categoryStore.getCategoryName(note.categoryId))
     noteForm.tags = note.tags || ''
     
     // 解析标签
@@ -364,11 +432,23 @@ const loadNoteDetail = async () => {
 
 // 保存笔记
 const handleSave = async () => {
-  // 验证标题
+  // 先验证标题，避免无效提交时创建分类。
   if (!noteForm.title.trim()) {
     ElMessage.warning('请输入笔记标题')
     return
   }
+
+  // 未按 Enter 的标签也在保存时自动加入。
+  addTag()
+
+  // 输入的分类名称在保存时创建/匹配，并转换为分类 ID。
+  if (!await commitCategoryInput()) return
+  categoryInput.value = noteForm.categoryId == null
+    ? ''
+    : categoryStore.getCategoryName(noteForm.categoryId)
+
+  // 标签以当前已选列表为准，避免输入值未同步到表单而丢失。
+  noteForm.tags = selectedTags.value.join(',')
 
   try {
     saving.value = true

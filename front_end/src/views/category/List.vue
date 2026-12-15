@@ -12,6 +12,11 @@
       <el-table :data="categoryList" v-loading="loading" style="width: 100%">
         <el-table-column prop="categoryId" label="ID" width="80" />
         <el-table-column prop="name" label="分类名称" />
+        <el-table-column prop="count" label="笔记数量" width="120">
+          <template #default="{ row }">
+            {{ row.count || 0 }} 篇
+          </template>
+        </el-table-column>
         <el-table-column prop="createdAt" label="创建时间" width="180">
           <template #default="{ row }">
             {{ formatTime(row.createdAt) }}

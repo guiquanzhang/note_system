@@ -40,6 +40,7 @@ public class NoteServiceImpl implements NoteService {
         Note note = new Note();
         BeanUtils.copyProperties(noteDTO, note);
         note.setUserId(userId);
+        note.setTags(normalizeTags(noteDTO.getTags()));
         note.setDeleted(0); // 默认未删除
         noteMapper.insert(note);
         
@@ -56,6 +57,7 @@ public class NoteServiceImpl implements NoteService {
         }
         
         BeanUtils.copyProperties(noteDTO, note);
+        note.setTags(normalizeTags(noteDTO.getTags()));
         noteMapper.updateById(note);
         
         // 删除旧的标签关联
@@ -66,6 +68,36 @@ public class NoteServiceImpl implements NoteService {
     }
     
     /**
+     * 根据关联表补齐笔记标签，同时兼容历史标签文本。
+     */
+    private void fillTags(Note note) {
+        String linkedTags = tagMapper.selectNamesByNoteId(note.getNoteId());
+        if (linkedTags != null && !linkedTags.trim().isEmpty()) {
+            note.setTags(linkedTags);
+        } else if (note.getTags() == null) {
+            note.setTags("");
+        }
+    }
+
+    /**
+     * 将标签名称规范化，去除空项和重复项。
+     */
+    private String normalizeTags(String tagsStr) {
+        return String.join(",", parseTags(tagsStr));
+    }
+
+    private List<String> parseTags(String tagsStr) {
+        if (tagsStr == null || tagsStr.trim().isEmpty()) {
+            return java.util.Collections.emptyList();
+        }
+        return Arrays.stream(tagsStr.split(","))
+            .map(String::trim)
+            .filter(s -> !s.isEmpty())
+            .distinct()
+            .collect(Collectors.toList());
+    }
+
+    /**
      * 处理笔记标签
      */
     private void handleNoteTags(Integer noteId, String tagsStr, Integer userId) {
@@ -74,11 +106,7 @@ public class NoteServiceImpl implements NoteService {
         }
         
         // 解析标签字符串
-        List<String> tagNames = Arrays.stream(tagsStr.split(","))
-            .map(String::trim)
-            .filter(s -> !s.isEmpty())
-            .distinct()
-            .collect(Collectors.toList());
+        List<String> tagNames = parseTags(tagsStr);
         
         // 为每个标签创建或获取标签ID，并创建关联
         for (String tagName : tagNames) {
@@ -116,6 +144,8 @@ public class NoteServiceImpl implements NoteService {
         if (note == null || !note.getUserId().equals(userId) || note.getDeleted() == 1) {
             throw new RuntimeException("笔记不存在或无权限");
         }
+        
+        fillTags(note);
         return note;
     }
 
@@ -126,7 +156,12 @@ public class NoteServiceImpl implements NoteService {
         wrapper.eq(Note::getUserId, userId)
                .eq(Note::getDeleted, 0) // 只查询未删除的笔记
                .orderByDesc(Note::getUpdatedAt);
-        return noteMapper.selectPage(page, wrapper);
+        Page<Note> result = noteMapper.selectPage(page, wrapper);
+        
+        // 以标签关联表为准返回标签名称，兼容历史笔记中未维护关联的情况。
+        result.getRecords().forEach(this::fillTags);
+        
+        return result;
     }
 
     @Override
@@ -137,7 +172,12 @@ public class NoteServiceImpl implements NoteService {
                .eq(Note::getDeleted, 0) // 只搜索未删除的笔记
                .and(w -> w.like(Note::getTitle, keyword).or().like(Note::getContent, keyword))
                .orderByDesc(Note::getUpdatedAt);
-        return noteMapper.selectPage(page, wrapper);
+        Page<Note> result = noteMapper.selectPage(page, wrapper);
+        
+        // 以标签关联表为准返回标签名称，兼容历史笔记中未维护关联的情况。
+        result.getRecords().forEach(this::fillTags);
+        
+        return result;
     }
 
     @Override

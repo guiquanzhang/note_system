@@ -38,7 +38,7 @@
           <p v-if="categoryStore.loading">加载中…</p>
           <template v-else-if="categoryStore.hasCategories">
             <button v-for="category in categoryStore.categoryList" :key="category.categoryId" class="category-item" type="button" @click="navigate({ path: '/notes', query: { categoryId: category.categoryId } })">
-              <el-icon><Folder /></el-icon><span>{{ category.name }}</span>
+              <el-icon><Folder /></el-icon><span>{{ category.name }}</span><span class="count">{{ category.count || 0 }}</span>
             </button>
           </template>
           <p v-else>暂无分类</p>
@@ -126,6 +126,7 @@ const showAddCategory = () => {
 .section-header { justify-content: space-between; }
 .category-item { gap: 8px; width: 100%; padding: 8px; text-align: left; font-size: .9rem; }
 .category-item span { overflow-wrap: anywhere; }
+.category-item .count { margin-left: auto; color: var(--text-color-secondary); font-size: 0.85rem; font-weight: normal; }
 .category-section p { color: var(--text-color-secondary); font-size: .85rem; }
 .main-content { min-width: 0; padding: 0; overflow: auto; background: var(--paper); }
 .mobile-menu-btn, .sidebar-overlay { display: none; }
