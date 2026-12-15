@@ -1,0 +1,68 @@
+/* 全局按钮过渡效果 */
+
+/* 通用按钮过渡 */
+.el-button {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 悬停效果 */
+.el-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* 点击效果 */
+.el-button:active:not(:disabled) {
+  transform: scale(0.95);
+  transition: transform 0.1s;
+}
+
+/* 禁用状态不应用动画 */
+.el-button:disabled {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* 主要按钮增强效果 */
+.el-button--primary:hover:not(:disabled) {
+  box-shadow: 0 4px 16px rgba(64, 158, 255, 0.4);
+}
+
+.el-button--success:hover:not(:disabled) {
+  box-shadow: 0 4px 16px rgba(103, 194, 58, 0.4);
+}
+
+.el-button--warning:hover:not(:disabled) {
+  box-shadow: 0 4px 16px rgba(230, 162, 60, 0.4);
+}
+
+.el-button--danger:hover:not(:disabled) {
+  box-shadow: 0 4px 16px rgba(245, 108, 108, 0.4);
+}
+
+.el-button--info:hover:not(:disabled) {
+  box-shadow: 0 4px 16px rgba(144, 147, 153, 0.4);
+}
+
+/* 文本按钮悬停效果 */
+.el-button.is-text:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: none;
+}
+
+/* 链接按钮悬停效果 */
+.el-button.is-link:hover:not(:disabled) {
+  transform: none;
+  box-shadow: none;
+}
+
+/* 图标按钮特殊效果 */
+.el-button.is-circle:hover:not(:disabled),
+.el-button.is-round:hover:not(:disabled) {
+  transform: scale(1.05);
+}
+
+.el-button.is-circle:active:not(:disabled),
+.el-button.is-round:active:not(:disabled) {
+  transform: scale(0.98);
+}

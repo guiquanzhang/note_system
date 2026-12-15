@@ -24,6 +24,9 @@ import './styles/glassmorphism.css'
 // 导入全局字体大小样式
 import './styles/font-size.css'
 
+// 导入全局按钮过渡效果
+import './styles/global-buttons.css'
+
 // 创建 Vue 应用实例
 const app = createApp(App)
 
@@ -55,14 +58,19 @@ const initTheme = () => {
   
   const html = document.documentElement
   html.classList.remove('dark', 'blue')
-  
+  html.removeAttribute('data-theme')
+
   if (actualTheme === 'dark') {
     html.classList.add('dark')
+    html.setAttribute('data-theme', 'dark')
     html.style.colorScheme = 'dark'
   } else if (actualTheme === 'blue') {
-    html.classList.add('blue')
+    // 借用 Element Plus 暗色变量，再由 blue 主题变量覆盖为护眼蓝。
+    html.classList.add('dark', 'blue')
+    html.setAttribute('data-theme', 'blue')
     html.style.colorScheme = 'dark'
   } else {
+    html.setAttribute('data-theme', 'light')
     html.style.colorScheme = 'light'
   }
 }
